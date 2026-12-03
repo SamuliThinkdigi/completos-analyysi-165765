@@ -333,9 +333,13 @@
     }
     .brief-cards {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(5, 1fr);
       gap: .5rem;
       margin: 0 0 .85rem;
+    }
+    @media (min-width: 1101px) {
+      .brief-card h3 { font-size: .9rem; }
+      .brief-card p { font-size: .8rem; }
     }
     a.brief-card {
       background: var(--elev);
@@ -473,6 +477,9 @@
     section[id], tr[id], .callout[id], h2[id], h3[id] {
       scroll-margin-top: 5rem;
     }
+    @media (max-width: 1100px) {
+      .brief-cards { grid-template-columns: 1fr 1fr; }
+    }
     @media (max-width: 900px) {
       .brief-metrics { grid-template-columns: 1fr 1fr; }
       .brief-cards, .brief-next-steps { grid-template-columns: 1fr 1fr; }
@@ -483,8 +490,32 @@
       #yhteenveto { padding-top: 1.1rem; }
       .back-summary { right: 1rem; bottom: 1rem; }
     }
+    .ad-shots {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin: 1.15rem 0 1.4rem;
+    }
+    .ad-shots figure { margin: 0; }
+    .ad-shots img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border: 1px solid var(--line);
+      background: #fff;
+    }
+    .ad-shots figcaption {
+      color: var(--faint);
+      font-size: .85rem;
+      margin: .45rem 0 0;
+      line-height: 1.4;
+    }
+    @media (max-width: 700px) {
+      .ad-shots { grid-template-columns: 1fr; }
+    }
     @media print {
       .back-summary { display: none !important; }
+      .ad-shots img { break-inside: avoid; }
       a.brief-card, .brief-next-steps a { border-color: #ccc; background: #f7f7f2; color: #111; }
       .brief-card p, .brief-next-steps p { color: #444; }
       .badge-crit { background: #e8c36a; color: #111; }
@@ -564,6 +595,11 @@
             <p>Maalis–syyskuussa 1&nbsp;100–1&nbsp;500 /kk, marraskuussa 11. Ostettu myös kilpailijan brändisanaa.</p>
             <div class="meta"><span class="badge badge-imp">Tärkeä</span><span class="brief-hint">Paketti 6 · 2 200–3 850 €</span></div>
           </a>
+          <a class="brief-card" href="#mainonta">
+            <h3>Meta-mainokset vuodelta 2022</h3>
+            <p>Yhdeksän aktiivista Meta-mainosta on pyörinyt vuodesta 2022. Googleen on tullut uusia kampanjoita marraskuun lopulla.</p>
+            <div class="meta"><span class="badge badge-imp">Tärkeä</span><span class="brief-hint">Paketti 6 · 2 200–3 850 €</span></div>
+          </a>
           <a class="brief-card" href="#arvostelut">
             <h3>Arvostelut eivät näy</h3>
             <p>Judge.me-pikseli on asennettu, mutta tuotesivulla ei ole arvosteluja eikä tähtiä.</p>
@@ -623,7 +659,7 @@
         <p class="kicker">Analyysi ja tarjousehdotukset</p>
         <h2 class="hero-title">Completos<span>analyysi ja tarjousehdotukset</span></h2>
         <p class="lede">Completos.fi on Shopify-kauppa, jonka tekniikka on pääosin kunnossa, mutta nopeus, tietojen ristiriidat ja haun/tuotedatan viimeistely jättävät selvää parannettavaa. Tiedot on kerätty 3.12.2026 julkisista lähteistä. Arviot on merkitty arvioiksi.</p>
-        <p class="sources"><strong>Lähteet.</strong> www.completos.fi (sivusto, sitemap, products.json, collections.json, policies, 3.12.2026); PRH/YTJ avoin data, Y-tunnus 0968505-0; Ahrefs, Suomi, 1.12.2026; Lighthouse 13 (mobiili, simuloitu hidastus), 3.12.2026; Google Places (arvio 3,4 / 238), web-haku 3.12.2026; Ahrefs Site Explorer -haut (maa FI, päivämäärä 2026-12-01 ellei toisin mainita, haettu 3.12.2026; haut listattu osiossa Ahrefs-analyysi). Julkinen lähdekoodi 3.12.2026: etusivu, /collections/alustanosat, yksi tuotesivu, /cart, /search?q=downpipe (osio Sovellukset ja työkalut).</p>
+        <p class="sources"><strong>Lähteet.</strong> www.completos.fi (sivusto, sitemap, products.json, collections.json, policies, 3.12.2026); PRH/YTJ avoin data, Y-tunnus 0968505-0; Ahrefs, Suomi, 1.12.2026; Lighthouse 13 (mobiili, simuloitu hidastus), 3.12.2026; Google Places (arvio 3,4 / 238), web-haku 3.12.2026; Ahrefs Site Explorer -haut (maa FI, päivämäärä 2026-12-01 ellei toisin mainita, haettu 3.12.2026; haut listattu osiossa Ahrefs-analyysi). Julkinen lähdekoodi 3.12.2026: etusivu, /collections/alustanosat, yksi tuotesivu, /cart, /search?q=downpipe (osio Sovellukset ja työkalut); Google Ads Transparency Center ja Meta Ad Library, alue Suomi, luettu 3.12.2026 (osio Nykyinen mainonta).</p>
       </div>
     </div>
 
@@ -684,10 +720,11 @@
           <li><a href="#nakyvyys"><span class="n">06</span> Näkyvyys</a></li>
           <li><a href="#kilpailijat"><span class="n">07</span> Kilpailijat</a></li>
           <li><a href="#ahrefs"><span class="n">08</span> Ahrefs-analyysi</a></li>
-          <li><a href="#tarjoukset"><span class="n">09</span> Tarjousehdotukset</a></li>
-          <li><a href="#kysymykset"><span class="n">10</span> Kysymykset palaveriin</a></li>
-          <li><a href="#agenda"><span class="n">11</span> Ehdotettu agenda</a></li>
-          <li><a href="#rajaukset"><span class="n">12</span> Mitä ei voitu todentaa</a></li>
+          <li><a href="#mainonta"><span class="n">09</span> Nykyinen mainonta: Google ja Meta</a></li>
+          <li><a href="#tarjoukset"><span class="n">10</span> Tarjousehdotukset</a></li>
+          <li><a href="#kysymykset"><span class="n">11</span> Kysymykset palaveriin</a></li>
+          <li><a href="#agenda"><span class="n">12</span> Ehdotettu agenda</a></li>
+          <li><a href="#rajaukset"><span class="n">13</span> Mitä ei voitu todentaa</a></li>
         </ol>
       </section>
 
@@ -864,10 +901,10 @@
             </thead>
             <tbody>
               <tr><td>Google-yritysprofiili</td><td>Löytyy: Kalsiittikuja 6, 20250 Turku, 3,4 ★ / 238 arviota</td><td>Google Places. Osoite poikkeaa YTJ:n osoitteesta; omistajuutta ja vastauksia arvioihin ei voitu tarkistaa</td></tr>
-              <tr><td>Facebook</td><td>facebook.com/completos-finland-motorsport</td><td>Seuraajia, julkaisutiheyttä ja mainoksia ei voitu todentaa</td></tr>
+              <tr><td>Facebook</td><td>facebook.com/completos-finland-motorsport</td><td>Seuraajia ja julkaisutiheyttä ei voitu todentaa; aktiiviset mainokset osiossa <a href="#mainonta">Nykyinen mainonta</a></td></tr>
               <tr><td>Instagram</td><td>instagram.com/completos.fi</td><td>Seuraajia ja julkaisutiheyttä ei voitu todentaa; sivuston schema-linkki osoittaa sijaintisivulle, ei profiiliin</td></tr>
-              <tr><td>Meta Ad Library</td><td>Ei tarkistettu</td><td>Vaatii selaimen; ehdotus: tarkistetaan yhdessä palaverissa</td></tr>
-              <tr><td>Google Ads Transparency</td><td>Ei tarkistettu</td><td>Vaatii selaimen. Ahrefs näyttää vähäistä maksettua haku-näkyvyyttä (14 avainsanaa)</td></tr>
+              <tr><td>Meta Ad Library</td><td>Tarkistettu 3.12.2026, alue Suomi</td><td>Noin 13 aktiivista mainosta, joista yhdeksän vuodelta 2022; ks. <a href="#mainonta">Nykyinen mainonta</a></td></tr>
+              <tr><td>Google Ads Transparency</td><td>Tarkistettu 3.12.2026, alue Suomi</td><td>87 mainosta, henkilöllisyys varmennettu; uusia kampanjoita marraskuun lopulla. Ks. <a href="#mainonta">Nykyinen mainonta</a></td></tr>
               <tr><td>Tekoälynäkyvyys (ChatGPT, Gemini ym.)</td><td>Ei mitattu</td><td>Mittaus vaatii oman promptisarjan; voidaan tehdä tarjouksen osana</td></tr>
               <tr><td>Sähköposti (Klaviyo)</td><td>Skripti asennettu</td><td>Käyttöä ei voitu todentaa</td></tr>
             </tbody>
@@ -1061,7 +1098,7 @@
               </tbody>
             </table>
           </div>
-          <p>Completoksen Ahrefs-kirjaama maksettu haku keskittyy etusivuun (88 kävijää, sana ’completos’) ja kategoriasivuihin. Maksetuista sivuista useimmilla suurin sana on ’tuning design net oy’, eli Completos on mainostanut kilpailijan brändisanalla; etusivun osoitteessa näkyy Google Adsin gclid-tunniste. Maksettu liikenne oli korkeimmillaan 1 485 (6/2026), minkä jälkeen tippui 11:een (11/2026). Syy (budjetti, kampanjoiden tauko vai alustasiirto) kannattaa selvittää.</p>
+          <p>Completoksen Ahrefs-kirjaama maksettu haku keskittyy etusivuun (88 kävijää, sana ’completos’) ja kategoriasivuihin. Maksetuista sivuista useimmilla suurin sana on ’tuning design net oy’, eli Completos on mainostanut kilpailijan brändisanalla; etusivun osoitteessa näkyy Google Adsin gclid-tunniste. Maksettu liikenne oli korkeimmillaan 1 485 (6/2026), minkä jälkeen tippui 11:een (11/2026). Julkisen mainoskirjaston mukaan Googleen on kuitenkin tullut uusia kampanjoita (todennäköisesti Performance Max) marraskuun lopulla; Ahrefs seuraa lähinnä maksettua avainsanahakua, joten marraskuun lähes nolla ei kerro koko mainonnasta. Ks. <a href="#mainonta">Nykyinen mainonta</a>.</p>
         </section>
 
         <section id="ahrefs-linkit">
@@ -1188,8 +1225,68 @@
           <p>Haut tehtiin 3.12.2026 klo 20–22 (Suomen aikaa). Käytössä oli Ahrefs Lite -tilaus; tämän päivityksen haut kuluttivat noin 16 500 API-yksikköä (kuukausikiintiö 200 000, käytetty yhteensä 33 681).</p>
         </section>
       </section>
+      <section id="mainonta">
+        <h2><span class="n">09</span> Nykyinen mainonta: Google ja Meta</h2>
+        <p>Tarkistus tehtiin 3.12.2026 julkisista kirjastoista, alueena Suomi: <a href="https://adstransparency.google.com/advertiser/AR01832250984257028097?origin=ata&amp;region=FI" rel="noopener noreferrer" target="_blank">Google Ads Transparency Center</a> (Oy Completos Finland Ltd) ja <a href="https://www.facebook.com/ads/library/?active_status=active&amp;ad_type=all&amp;country=FI&amp;is_targeted_country=false&amp;media_type=all&amp;search_type=page&amp;sort_data[direction]=desc&amp;sort_data[mode]=total_impressions&amp;view_all_page_id=257120174483272" rel="noopener noreferrer" target="_blank">Meta Ad Library</a> (sivu Completos Finland Motorsport). Kirjastot näyttävät luovat ja näkyvyysjaksot, eivät budjettia, tuloksia tai kohdennusta.</p>
+        <div class="ad-shots">
+          <figure>
+            <img src="ads/google-overview.jpg" width="1600" height="893" alt="Google Ads Transparency Center: Oy Completos Finland Ltd, 87 mainosta, alue Suomi" loading="lazy" />
+            <figcaption>Google Ads Transparency Center, alue Suomi, luettu 3.12.2026. Mainostaja Oy Completos Finland Ltd, henkilöllisyys varmennettu, 87 mainosta.</figcaption>
+          </figure>
+          <figure>
+            <img src="ads/meta-overview.jpg" width="1600" height="893" alt="Meta Ad Library: Completos Finland Motorsport, noin 13 aktiivista mainosta" loading="lazy" />
+            <figcaption>Meta Ad Library, alue Suomi, luettu 3.12.2026. Sivu Completos Finland Motorsport, noin 13 aktiivista mainosta.</figcaption>
+          </figure>
+        </div>
+        <h3>Google</h3>
+        <p>Mainostajan henkilöllisyys on varmennettu. Kirjastossa on 87 mainosta. Näkyvissä on hakutekstimainoksia, Shopping-tuotemainoksia (esim. soviterenkaat, Simoni Racing H4 LED -polttimot, Luisi-ohjauspyörä, JOM-spacerit; Klarna näkyy mainoksissa), Maps- ja lähimainoksia osoitteelle Kalsiittikuja 6, Turku (mainoksessa arvio 4,1 / 251), YouTube-video (’Completos – vuodesta 1994…’) ja display-kuva (’Korinosia joka lähtöön’).</p>
+        <div class="table-wrap">
+          <table class="data">
+            <thead>
+              <tr><th>Muoto</th><th>Tunniste</th><th>Näkyvyys (kirjasto)</th><th>Huomio</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Video</td><td>CR13404872112280174593</td><td>21.11.–3.12.2026</td><td>YouTube</td></tr>
+              <tr><td>Kuva (3 versiota)</td><td>CR10009003649298071553</td><td>19.11.–2.12.2026</td><td>Display</td></tr>
+              <tr><td>Teksti</td><td>CR02489988701237542913</td><td>17.8.2023–2.12.2026</td><td>125&nbsp;000–150&nbsp;000 näyttökertaa</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Marraskuun lopulla on käynnistynyt uusia kampanjoita (todennäköisesti Performance Max). Se sopii yhteen Ahrefsin havainnon kanssa: maksettu haku näytti marraskuussa lähes nollaa, koska Ahrefs seuraa lähinnä maksettua avainsanahakua, ei Shopping- tai videomainontaa. Ks. myös <a href="#ahrefs-maksettu">maksettu liikenne</a>.</p>
+        <div class="rows">
+          <div class="row">
+            <h3>Esimerkkejä teksteistä</h3>
+            <p>’Completos.fi – Tuning-osien verkkokauppa’ / ’Jarrua! Kun kaara kaipaa kohennusta, älä lähde merta edemmäs kalaan.’ Kampanjaetu: ’Jopa 80% alennusta’. ’Tuning-kauppasi netissä – Completos Finland Motorsport’ (’Ajovalot alk. 49,90&nbsp;€’, ’Laadukkaat osat Saksasta’). ’Laaja valikoima alustanosia’ (kirjoitusvirhe ’ilmyy’). Maps: ’Tutustu yli 60&nbsp;000 tuotteemme valikoimaan’.</p>
+          </div>
+          <div class="row">
+            <h3>Havaitut epäkohdat</h3>
+            <p>Mainosteksteissä on kirjoitusvirheitä. Lukemat eivät täsmää: mainoksissa ’yli 60&nbsp;000 tuotetta’, sivustolla n. 60&nbsp;000, sitemapissa 99&nbsp;420 tuote-URL:ia. Maps-mainoksessa Google-arvio on 4,1 / 251, yritysprofiilissa 3,4 / 238. Mallikohtaisia haku- tai Shopping-mainoksia (esim. BMW E36) ei näkynyt.</p>
+          </div>
+        </div>
+        <h3>Meta</h3>
+        <p>Sivu Completos Finland Motorsport (tunnus 257120174483272). Kirjastossa on noin 13 aktiivista mainosta ja noin 17 mainosta yhteensä.</p>
+        <div class="rows">
+          <div class="row">
+            <h3>Yhdeksän mainosta vuodelta 2022 on yhä käynnissä</h3>
+            <p>Aloitus 22.2. tai 17.6.2022. Staattisia kuvia (punainen Mercedes A, valkoinen CLA, Audi), kehotus Learn More, teksti ’Jarrua!🚦 Kun kaara kaipaa kohennusta… Katso itse! 🏎’, otsikko ’Erikoisautotarvikkeiden verkkokauppa | Completos.fi’.</p>
+          </div>
+          <div class="row">
+            <h3>Kaksi dynaamista tuote-uudelleenmarkkinointimainosta</h3>
+            <p>Aloitus 31.8.2026. Teksti ’Jäikö homma kesken? Hoida tästä tilauksesi maaliviivan yli.’, kehotus Shop Now, Rieger-tuotteita.</p>
+          </div>
+          <div class="row">
+            <h3>Mitä ei näy</h3>
+            <p>Katalogin prospektointia (Advantage+), video- tai Reels-mainoksia eikä kausi- tai joulukampanjoita.</p>
+          </div>
+        </div>
+        <div class="callout">
+          <p class="lead">Ehdotuksia jatkoksi</p>
+          <p>1) Kannattaako tarkistaa, vievätkö vuoden 2022 Meta-mainosten laskeutumissivut yhä toimivaan osoitteeseen Shopify-siirron jälkeen? Tätä ei voitu todentaa kirjastosta. 2) Meta-kuvat ovat vuodelta 2022; tuoreet kuvat, Advantage+-katalogimainonta ja Reels-video toisivat valikoiman uusille yleisöille. 3) Mallikohtaiset haku- ja Shopping-kampanjat voidaan ohjata uusiin autokohtaisiin kokoelmiin. 4) Mainostekstien kirjoitusvirheet kannattaa korjata ja tuotemäärä sekä Google-arvio yhtenäistää sivuston ja profiilin kanssa. 5) Työ sopii <a href="#tarjous-6">pakettiin 6 (Facebook- ja Google-mainonta, 2&nbsp;200–3&nbsp;850&nbsp;€)</a>.</p>
+        </div>
+      </section>
+
       <section id="tarjoukset">
-        <h2><span class="n">09</span> Tarjousehdotukset</h2>
+        <h2><span class="n">10</span> Tarjousehdotukset</h2>
         <p>Hinnat ovat karkeita arvioita Thinkdigin tuntihinnalla 110 €/h. Ne perustuvat vain julkiseen aineistoon: kauppaan ei ole vielä admin-oikeuksia, eikä integraatioiden kohdejärjestelmiä tunneta. Alv-käsittely sovitaan erikseen. Mediabudjetti ei sisälly hintoihin.</p>
         <div class="table-wrap">
           <table class="data offers">
@@ -1202,7 +1299,7 @@
               <tr><td>3</td><td>Integraatiot</td><td>Toiminnanohjaus/varasto, kirjanpito, tukkureiden tuotesyötteet, rahtiratkaisu. Vahvasti riippuvainen järjestelmistä; arvio tarkentuu vasta kartoituksen jälkeen</td><td>40–120 h</td><td>4 400–13 200 €</td></tr>
               <tr><td>4</td><td>Ylläpitopaketti</td><td>Kuukausittaiset päivitykset, korjaukset, pienet kehitystyöt, tuotesyöttöjen valvonta, raportointi</td><td>8–15 h / kk</td><td>880–1 650 € / kk</td></tr>
               <tr id="tarjous-5"><td>5</td><td>SEO ja GEO</td><td>Aloitus: teknisen SEO:n korjaukset, uudelleenohjausten ja vanhojen linkkien kattavuuden tarkistus, 50–100 tärkeimmän mallikokoelman (BMW E-sarja, Mercedes W-sarja, Volvo ym.) otsikot, kuvaukset, UKK ja sisäiset linkit, kategoriasivut kuppipenkeille ja tuuliohjaimille, Search Console -seuranta, roskalinkkien arviointi, tekoälynäkyvyyden mittaus (Brand Radar tai promptisarja). Jatko kuukausittain</td><td>25–40 h aloitus + 8–12 h / kk</td><td>2 750–4 400 € + 880–1 320 € / kk</td></tr>
-              <tr id="tarjous-6"><td>6</td><td>Facebook- ja Google-mainonta</td><td>Merchant Center ja tuotesyöte, Shopping/Performance Max, Meta-katalogi, remarketing, konversioseuranta, brändikampanja. Ahrefsin mukaan maksettu haku pysähtyi syksyllä, joten kampanjat voi rakentaa uudelleen. Käynnistys ja kuukausihallinta</td><td>20–35 h käynnistys + 10–20 h / kk</td><td>2 200–3 850 € + 1 100–2 200 € / kk</td></tr>
+              <tr id="tarjous-6"><td>6</td><td>Facebook- ja Google-mainonta</td><td>Merchant Center ja tuotesyöte, Shopping/Performance Max, Meta-katalogi, remarketing, konversioseuranta, brändikampanja. Ahrefs näytti maksetun haun pysähtyneen syksyllä, mutta julkisissa kirjastoissa näkyy uusia Google-kampanjoita marraskuun lopulta ja Meta-mainoksia vuodelta 2022. Käynnistys ja kuukausihallinta voivat nojata tähän pohjaan: luovien päivitys, mallikohtaiset kampanjat ja katalogin prospektointi</td><td>20–35 h käynnistys + 10–20 h / kk</td><td>2 200–3 850 € + 1 100–2 200 € / kk</td></tr>
               <tr><td>7</td><td>Kehitysideat</td><td>Garage-toiminto (’Oma autoni’; EasySearchissä on jo garage-käyttöliittymä), tilaajaedut Klaviyolla, B2B-hinnoittelu jos kysyntää, asennuskumppaniverkosto, arvostelut (Judge.me-pikseli on, widget puuttuu)</td><td>20–60 h / hanke</td><td>2 200–6 600 € / hanke</td></tr>
             </tbody>
           </table>
@@ -1215,7 +1312,7 @@
       </section>
 
       <section id="kysymykset">
-        <h2><span class="n">10</span> Kysymykset palaveriin</h2>
+        <h2><span class="n">11</span> Kysymykset palaveriin</h2>
         <ol class="q">
           <li>Toimiala ja asiakkaat: ovatko asiakkaat kuluttajia vai myös korjaamoita? Onko B2B-hinnoittelulle oikea tarve?</li>
           <li>Kuka on nykyinen tekijä, ja missä vaiheessa Shopify-kauppa on? Mitä pitää vielä viimeistellä ja mitä on jo luvattu?</li>
@@ -1224,14 +1321,14 @@
           <li>Integraatiot: mikä on toiminnanohjaus- ja kirjanpitojärjestelmä, ja miten tilaukset ja rahti hoidetaan nyt?</li>
           <li>Osahaku: mikä on Easysearchin tila ja ajoneuvotietojen lähde? Sopivuustiedot ovat kaupan tärkein ominaisuus.</li>
           <li>Yhteystiedot: mikä on oikea osoite (Parrantie 2 vai Kalsiittikuja 6), aukioloajat ja virallinen yritysnimi?</li>
-          <li>Mainonta: nykyiset kanavat, budjetti, tavoitteet (myynti, ROAS) ja kuka hoitaa niitä nyt? Onko Meta Pixel ja Google Ads -konversioseuranta kunnossa?</li>
+          <li>Mainonta: vievätkö vuoden 2022 Meta-mainosten laskeutumissivut yhä oikeaan osoitteeseen Shopify-siirron jälkeen? Nykyinen budjetti, tavoitteet (myynti, ROAS) ja kuka hoitaa kampanjoita? Onko Meta Pixel ja Google Ads -konversioseuranta kunnossa?</li>
           <li>Google-yritysprofiili ja 3,4 arvosana: onko profiili omistettu ja kuka vastaa arvosteluihin? Miten kauppa kerää arvosteluja?</li>
           <li>Aikataulu ja budjetti: milloin kauppa halutaan valmiiksi, ja onko kausi (kevät, kesä) tärkeä?</li>
         </ol>
       </section>
 
       <section id="agenda">
-        <h2><span class="n">11</span> Ehdotettu agenda</h2>
+        <h2><span class="n">12</span> Ehdotettu agenda</h2>
         <ol class="steps">
           <li>
             <span class="step-n" aria-hidden="true">1</span>
@@ -1272,7 +1369,7 @@
       </section>
 
       <section id="rajaukset">
-        <h2><span class="n">12</span> Mitä ei voitu todentaa</h2>
+        <h2><span class="n">13</span> Mitä ei voitu todentaa</h2>
         <div class="pc">
           <div class="pc-col">
             <h3>Todennettu</h3>
@@ -1282,6 +1379,7 @@
               <li>Ahrefs-luvut (arvioita)</li>
               <li>Lighthouse-ajo (yksi lab-ajo)</li>
               <li>Uudelleenohjaukset (5 URL:ia) ja sitemap-laskennat</li>
+              <li>Google- ja Meta-mainosten julkiset kirjastotiedot (3.12.2026, alue Suomi)</li>
             </ul>
           </div>
           <div class="pc-col">
@@ -1289,8 +1387,8 @@
             <ul>
               <li>Liikevaihto ja henkilöstö</li>
               <li>Todellinen kassa, maksutavat ja toimituskulut</li>
-              <li>Google Ads -kampanjoiden käynti; Judge.me-widgetin ja arvostelujen näkyminen asiakkaalle; Collector- ja Jousto-maksujen nykytila ehdoissa vs. kassassa</li>
-              <li>Facebookin ja Instagramin seuraajat, julkaisutahti, mainokset (Meta Ad Library, Google Ads Transparency)</li>
+              <li>Google Ads- ja Meta-kampanjoiden tulokset, budjetit ja kohdennus (vain julkiset kirjastot); vuoden 2022 Meta-mainosten laskeutumissivut Shopify-siirron jälkeen; Judge.me-widgetin ja arvostelujen näkyminen asiakkaalle; Collector- ja Jousto-maksujen nykytila ehdoissa vs. kassassa</li>
+              <li>Facebookin ja Instagramin seuraajat ja julkaisutahti</li>
               <li>Tekoälynäkyvyys (ChatGPT, Gemini, Perplexity)</li>
               <li>CrUX-kenttädata (PageSpeed-kiintiö täynnä)</li>
               <li>Koko tuotekannan laatu (vain 500 tuotteen otos)</li>
@@ -1301,7 +1399,7 @@
             </ul>
           </div>
         </div>
-        <p class="status">Aineisto kerätty 3.12.2026 klo 20–22 (Suomen aikaa); sovelluslista täydennetty saman illan lähdekoodikatselmuksesta. Kenelläkään ei ole otettu yhteyttä.</p>
+        <p class="status">Aineisto kerätty 3.12.2026 klo 20–22 (Suomen aikaa); sovelluslista ja mainoskirjastot täydennetty saman illan julkisista lähteistä. Kenelläkään ei ole otettu yhteyttä.</p>
       </section>
     </div>
   </main>
