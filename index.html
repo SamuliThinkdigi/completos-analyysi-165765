@@ -86,7 +86,8 @@
       font-weight: 600; letter-spacing: -0.03em;
       line-height: 1.08; margin: 0 0 1.25rem;
     }
-    h1 span { display: block; color: var(--muted); font-weight: 500; font-size: .62em; letter-spacing: -0.02em; margin-top: .2rem; }
+    h1 span, .hero-title span { display: block; color: var(--muted); font-weight: 500; font-size: .62em; letter-spacing: -0.02em; margin-top: .2rem; }
+    .hero-title { font-size: clamp(1.7rem, 3.5vw, 2.4rem); font-weight: 600; letter-spacing: -0.03em; line-height: 1.08; margin: 0 0 1.25rem; }
     .lede { font-size: 1.15rem; color: var(--muted); max-width: 46rem; margin: 0 0 1.5rem; }
     .sources { font-size: .85rem; color: var(--faint); max-width: 52rem; }
     .sources strong { color: var(--muted); font-weight: 600; }
@@ -276,7 +277,7 @@
       color: var(--muted); font-size: .95rem;
     }
     footer {
-      padding: 2.5rem 0 3.5rem;
+      padding: 2.5rem 0 5.5rem;
       color: var(--faint); font-size: .9rem;
     }
     footer .logo { margin-bottom: .75rem; }
@@ -298,6 +299,194 @@
       .col { height: 9.5rem; }
       .hero { padding-top: 2rem; }
     }
+
+    /* Palaveriyhteenveto */
+    #yhteenveto {
+      padding: 2rem 0 2.15rem;
+      border-bottom: 1px solid var(--line);
+    }
+    #yhteenveto .wrap { max-width: 1140px; }
+    #yhteenveto h1 {
+      font-size: clamp(1.85rem, 4.2vw, 2.75rem);
+      margin: 0 0 .7rem;
+    }
+    .brief-lead {
+      font-size: clamp(1.05rem, 1.7vw, 1.22rem);
+      color: var(--fg);
+      max-width: 44rem;
+      line-height: 1.45;
+      margin: 0 0 1.35rem;
+    }
+    .brief-metrics {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      background: var(--line);
+      border: 1px solid var(--line);
+      margin: 0 0 1.35rem;
+    }
+    .brief-metrics .metric { padding: .85rem 1rem 1rem; }
+    .brief-metrics .metric-value {
+      font-size: clamp(1.35rem, 2vw, 1.7rem);
+      margin-bottom: .25rem;
+    }
+    .brief-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: .65rem;
+      margin: 0 0 1.5rem;
+    }
+    a.brief-card {
+      background: var(--elev);
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--line2);
+      padding: .8rem .95rem .9rem;
+      text-decoration: none;
+      color: var(--fg);
+      display: flex;
+      flex-direction: column;
+      gap: .3rem;
+      min-height: 100%;
+      transition: border-color .15s, background .15s;
+    }
+    a.brief-card:hover, a.brief-card:focus-visible {
+      border-color: var(--accent);
+      background: var(--accent-dim);
+      text-decoration: none;
+      outline: none;
+    }
+    a.brief-card.crit { border-left-color: var(--warn); }
+    a.brief-card.opp { border-left-color: var(--accent); }
+    .brief-card h3 {
+      font-size: 1.02rem;
+      margin: 0;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+    }
+    .brief-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: .9rem;
+      line-height: 1.4;
+    }
+    .brief-card .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .4rem .55rem;
+      align-items: center;
+      margin-top: auto;
+      padding-top: .45rem;
+    }
+    .badge {
+      font-family: Outfit, sans-serif;
+      font-size: .68rem;
+      font-weight: 600;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      padding: .16rem .42rem;
+      line-height: 1.2;
+    }
+    .badge-crit { color: #101110; background: var(--warn); }
+    .badge-imp { color: var(--fg); border: 1px solid var(--line2); }
+    .badge-opp { color: var(--accent-ink); background: var(--accent); }
+    .brief-hint { color: var(--faint); font-size: .78rem; }
+    .brief-next { margin: 0; }
+    .brief-next > h2 {
+      font-size: .8rem;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 0 0 .65rem;
+    }
+    .brief-next-steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: .65rem;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .brief-next-steps a {
+      display: block;
+      background: var(--elev);
+      border: 1px solid var(--line);
+      padding: .85rem 1rem;
+      text-decoration: none;
+      color: var(--fg);
+      min-height: 100%;
+      transition: border-color .15s, background .15s;
+    }
+    .brief-next-steps a:hover, .brief-next-steps a:focus-visible {
+      border-color: var(--accent);
+      background: var(--accent-dim);
+      text-decoration: none;
+      outline: none;
+    }
+    .brief-next-steps .n {
+      font-family: Outfit, sans-serif;
+      color: var(--accent);
+      font-weight: 600;
+      font-size: .8rem;
+      display: block;
+      margin-bottom: .25rem;
+    }
+    .brief-next-steps h3 {
+      font-size: .98rem;
+      margin: 0 0 .25rem;
+    }
+    .brief-next-steps p {
+      margin: 0;
+      color: var(--muted);
+      font-size: .88rem;
+    }
+    .back-summary {
+      position: fixed;
+      right: 1.25rem;
+      bottom: 1.25rem;
+      z-index: 20;
+      background: var(--accent);
+      color: var(--accent-ink);
+      font-family: Outfit, sans-serif;
+      font-weight: 600;
+      font-size: .85rem;
+      padding: .7rem .95rem;
+      text-decoration: none;
+      box-shadow: 0 8px 28px rgba(0,0,0,.45);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(8px);
+      transition: opacity .2s, transform .2s;
+    }
+    .back-summary:hover, .back-summary:focus-visible {
+      text-decoration: none;
+      filter: brightness(1.05);
+      outline: 2px solid var(--fg);
+      outline-offset: 2px;
+    }
+    .back-summary.is-visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: none;
+    }
+    section[id], tr[id], .callout[id], h2[id], h3[id] {
+      scroll-margin-top: 5rem;
+    }
+    @media (max-width: 900px) {
+      .brief-metrics { grid-template-columns: 1fr 1fr; }
+      .brief-cards, .brief-next-steps { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 520px) {
+      .brief-metrics, .brief-cards, .brief-next-steps { grid-template-columns: 1fr; }
+      #yhteenveto { padding-top: 1.5rem; }
+      .back-summary { right: 1rem; bottom: 1rem; }
+    }
+    @media print {
+      .back-summary { display: none !important; }
+      a.brief-card, .brief-next-steps a { border-color: #ccc; background: #f7f7f2; color: #111; }
+      .brief-card p, .brief-next-steps p { color: #444; }
+      .badge-crit { background: #e8c36a; color: #111; }
+      .badge-opp { background: #b6d42a; color: #111; }
+    }
     @media print {
       body { background: #fff; color: #111; font-size: 11pt; }
       .topbar { position: static; background: #fff; border-color: #ddd; }
@@ -316,20 +505,122 @@
   </style>
 </head>
 <body>
-  <a class="skip" href="#sisalto">Siirry sisältöön</a>
+  <a class="skip" href="#yhteenveto">Siirry yhteenvetoon</a>
   <header class="topbar">
     <div class="topbar-inner">
-      <span class="logo"><span class="logo-mark" aria-hidden="true"></span>Thinkdigi</span>
+      <a class="logo" href="#yhteenveto"><span class="logo-mark" aria-hidden="true"></span>Thinkdigi</a>
       <span class="top-meta">Palaveriaineisto · 4.12.2026</span>
     </div>
   </header>
   <main id="sisalto">
+    <section id="yhteenveto" aria-label="Palaveriyhteenveto">
+      <div class="wrap">
+        <p class="kicker">Palaveriyhteenveto · 4.12.2026</p>
+        <h1>Completos<span>mitä kannattaa korjata</span></h1>
+        <p class="brief-lead">Kauppa on uudistettu Shopifylle, mutta orgaaninen liikenne on pudonnut 57&nbsp;prosenttia, mobiilisivu on hidas, ja suurimmat hakumahdollisuudet ovat vielä käyttämättä.</p>
+        <div class="brief-metrics">
+          <div class="metric">
+            <div class="metric-value">−57 %</div>
+            <p class="metric-label">Orgaaninen liikenne</p>
+            <p class="metric-detail">6 143 → 2 650 kävijää/kk vuodessa (Ahrefs)</p>
+          </div>
+          <div class="metric">
+            <div class="metric-value">5,1 s</div>
+            <p class="metric-label">Mobiilin LCP</p>
+            <p class="metric-detail">Lighthouse 50 / 100; hyvä raja on 2,5 s</p>
+          </div>
+          <div class="metric">
+            <div class="metric-value">3,4 ★</div>
+            <p class="metric-label">Google-arvio · DR 5</p>
+            <p class="metric-detail">238 arviota; Domain Rating on matala</p>
+          </div>
+          <div class="metric">
+            <div class="metric-value">99 420</div>
+            <p class="metric-label">Tuote-URL:ia</p>
+            <p class="metric-detail">Sivu ilmoittaa n. 60 000 tuotetta</p>
+          </div>
+        </div>
+        <div class="brief-cards">
+          <a class="brief-card crit" href="#ahrefs-liikenne">
+            <h3>Liikenne pudonnut 57 %</h3>
+            <p>Orgaaninen käynti on laskenut 6&nbsp;143:sta 2&nbsp;650:een kuukaudessa vuodessa, jo ennen Shopify-siirtoa.</p>
+            <div class="meta"><span class="badge badge-crit">Kriittinen</span></div>
+          </a>
+          <a class="brief-card crit" href="#tekninen">
+            <h3>Mobiilisivu on hidas</h3>
+            <p>Lighthouse 50/100 ja LCP 5,1&nbsp;s. Etusivulla on 56 script-tagia, joista 21 ulkoista.</p>
+            <div class="meta"><span class="badge badge-crit">Kriittinen</span><span class="brief-hint">Paketti 1 · 1 320–2 200 €</span></div>
+          </a>
+          <a class="brief-card opp" href="#ahrefs-gap">
+            <h3>Mallikokoelmat käyttämättä</h3>
+            <p>Kilpailijat voittavat haut kuten ’bmw e36’ (4&nbsp;700/kk). Completoksella sivut ovat, mutta ne eivät sijoitu.</p>
+            <div class="meta"><span class="badge badge-opp">Mahdollisuus</span><span class="brief-hint">SEO · 2 750–4 400 €</span></div>
+          </a>
+          <a class="brief-card" href="#ahrefs-maksettu">
+            <h3>Maksettu haku pysähtyi</h3>
+            <p>Maalis–syyskuussa 1&nbsp;100–1&nbsp;500 kävijää/kk, marraskuussa 11. Lisäksi on ostettu kilpailijan brändisanaa.</p>
+            <div class="meta"><span class="badge badge-imp">Tärkeä</span><span class="brief-hint">Paketti 6 · 2 200–3 850 €</span></div>
+          </a>
+          <a class="brief-card" href="#arvostelut">
+            <h3>Arvostelut eivät näy</h3>
+            <p>Judge.me-pikseli on asennettu, mutta tuotesivulla ei ole arvosteluja eikä tähtiä.</p>
+            <div class="meta"><span class="badge badge-imp">Tärkeä</span></div>
+          </a>
+          <a class="brief-card" href="#evasteet">
+            <h3>Eväste-esto pois päältä</h3>
+            <p>Pandectes-banneri on näkyvissä, mutta skriptien automaattinen esto on kytketty pois.</p>
+            <div class="meta"><span class="badge badge-imp">Tärkeä</span></div>
+          </a>
+          <a class="brief-card" href="#tuotedata">
+            <h3>Tuotedata kesken</h3>
+            <p>320 tyhjää kokoelmaa, 99&nbsp;% ilman kuvaa, 39&nbsp;% tuotteista lyhyt kuvaus. Sitemapissa 99&nbsp;420 tuote-URL:ia.</p>
+            <div class="meta"><span class="badge badge-imp">Tärkeä</span><span class="brief-hint">Paketti 2 · 3 300–5 500 €</span></div>
+          </a>
+          <a class="brief-card" href="#yhteystiedot">
+            <h3>Tiedot ristiriidassa</h3>
+            <p>Osoite ja yritysnimi vaihtelevat YTJ:n, sivuston ja Googlen välillä. Myyntiehdoissa on vielä Collector ja Jousto.</p>
+            <div class="meta"><span class="badge badge-imp">Tärkeä</span></div>
+          </a>
+          <a class="brief-card" href="#ahrefs-linkit">
+            <h3>Linkkiprofiilissa roskaa</h3>
+            <p>666 viittaavaa domainia, mutta mukana SEO-linkkipalveluja, ja Domain Rating on silti vain 5.</p>
+            <div class="meta"><span class="badge badge-imp">Tärkeä</span></div>
+          </a>
+        </div>
+        <div class="brief-next">
+          <h2>Ehdotettu eteneminen</h2>
+          <ol class="brief-next-steps">
+            <li>
+              <a href="#tarjous-1">
+                <span class="n">1</span>
+                <h3>Pikakorjaukset</h3>
+                <p>Yhteystiedot, ehdot, evästeet, seuranta ja nopeat nopeusvoitot. 12–20&nbsp;h, 1&nbsp;320–2&nbsp;200&nbsp;€.</p>
+              </a>
+            </li>
+            <li>
+              <a href="#tarjous-5">
+                <span class="n">2</span>
+                <h3>Viimeistely ja näkyvyys</h3>
+                <p>Kaupan viimeistely ja mallikokoelmien SEO, kun perusta on kunnossa.</p>
+              </a>
+            </li>
+            <li>
+              <a href="#tarjous-6">
+                <span class="n">3</span>
+                <h3>Mainonnan käynnistys</h3>
+                <p>Google- ja Meta-mainonta uudelleen, kun tuotesyöte ja seuranta ovat valmiit.</p>
+              </a>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
     <div class="hero">
       <div class="wrap">
         <p class="kicker">Analyysi ja tarjousehdotukset</p>
-        <h1>Completos<span>analyysi ja tarjousehdotukset</span></h1>
+        <h2 class="hero-title">Completos<span>analyysi ja tarjousehdotukset</span></h2>
         <p class="lede">Completos.fi on Shopify-kauppa, jonka tekniikka on pääosin kunnossa, mutta nopeus, tietojen ristiriidat ja haun/tuotedatan viimeistely jättävät selvää parannettavaa. Tiedot on kerätty 3.12.2026 julkisista lähteistä. Arviot on merkitty arvioiksi.</p>
-        <p class="sources"><strong>Lähteet.</strong> www.completos.fi (sivusto, sitemap, products.json, collections.json, policies, 3.12.2026); PRH/YTJ avoin data, Y-tunnus 0968505-0; Ahrefs (user-Ahrefs), Suomi, 1.12.2026; Lighthouse 13 (mobiili, simuloitu hidastus), ajettu Grok Botin koneella 3.12.2026; Google Places (arvio 3,4 / 238), web-haku 3.12.2026; Ahrefs Site Explorer -haut (maa FI, päivämäärä 2026-12-01 ellei toisin mainita, haettu 3.12.2026; haut listattu osiossa Ahrefs-analyysi). Julkinen lähdekoodi 3.12.2026: etusivu, /collections/alustanosat, yksi tuotesivu, /cart, /search?q=downpipe (osio Sovellukset ja työkalut).</p>
+        <p class="sources"><strong>Lähteet.</strong> www.completos.fi (sivusto, sitemap, products.json, collections.json, policies, 3.12.2026); PRH/YTJ avoin data, Y-tunnus 0968505-0; Ahrefs, Suomi, 1.12.2026; Lighthouse 13 (mobiili, simuloitu hidastus), 3.12.2026; Google Places (arvio 3,4 / 238), web-haku 3.12.2026; Ahrefs Site Explorer -haut (maa FI, päivämäärä 2026-12-01 ellei toisin mainita, haettu 3.12.2026; haut listattu osiossa Ahrefs-analyysi). Julkinen lähdekoodi 3.12.2026: etusivu, /collections/alustanosat, yksi tuotesivu, /cart, /search?q=downpipe (osio Sovellukset ja työkalut).</p>
       </div>
     </div>
 
@@ -375,13 +666,14 @@
         </div>
         <div class="callout warn">
           <p class="lead">Tarkista palaverissa: toimiala</p>
-          <p>Briefissä oletettiin autonosa-/korjaamoalaa ja B2B-hinnoittelua korjaamoille. Julkisten lähteiden mukaan Completos myy tuning- ja stailausosia kuluttajille (”autoilevat ihmiset ympäri Suomea”). B2B-kysyntää korjaamoille ei löytynyt mistään, joten asia on kysyttävä Jyrkiltä.</p>
+          <p>Julkisten lähteiden mukaan Completos myy tuning- ja stailausosia kuluttajille (”autoilevat ihmiset ympäri Suomea”). B2B-kysyntää korjaamoille ei löytynyt julkisista lähteistä; asiakaskunta kannattaa varmistaa palaverissa.</p>
         </div>
       </section>
 
       <section id="sisallys">
         <h2><span class="n">—</span> Sisällys</h2>
         <ol class="toc">
+          <li><a href="#yhteenveto"><span class="n">00</span> Palaveriyhteenveto</a></li>
           <li><a href="#yritys"><span class="n">02</span> Yritys</a></li>
           <li><a href="#tekninen"><span class="n">03</span> Verkkokaupan tekninen tila</a></li>
           <li><a href="#sovellukset"><span class="n">04</span> Sovellukset ja työkalut</a></li>
@@ -406,10 +698,10 @@
             <tr><th>Yritysmuoto</th><td>Osakeyhtiö, kotipaikka Turku</td></tr>
             <tr><th>Toimiala YTJ:ssä</th><td>TOL 47632 Polkupyörien ja muiden urheiluvälineiden vähittäiskauppa (ei vastaa todellista toimintaa)</td></tr>
             <tr><th>Verkkokauppa</th><td>www.completos.fi (Shopify Plus, myshopify-tunnus dyr1ji-rt). Muita domaineja ei löytynyt. Plus-taso näkyy evästesovelluksen asetuksissa (pandectesRulesSettings.store.plan).</td></tr>
-            <tr><th>Sijainti</th><td>YTJ ja web-haun mukaan Parrantie 2, 20300 Turku. Sivuston yhteystiedot, myyntiehdot ja Google: Kalsiittikuja 6, 20250 Turku.</td></tr>
+            <tr id="yhteystiedot"><th>Sijainti</th><td>YTJ ja web-haun mukaan Parrantie 2, 20300 Turku. Sivuston yhteystiedot, myyntiehdot ja Google: Kalsiittikuja 6, 20250 Turku.</td></tr>
             <tr><th>Sähköposti ja puhelin</th><td>myynti@completos.fi, info@completos.fi, 02 439 8633</td></tr>
             <tr><th>Tuotevalikoima</th><td>Noin 50 brändiä, ’n. 60 000 tuotetta’ (yrityksen oma ilmoitus). Päätuoteryhmät: alustanosat, pakoputkistot, vanteet, korinosat, sisustan osat, hifi, autosähkö ja muut.</td></tr>
-            <tr><th>Liikevaihto ja henkilöstö</th><td>Ei haettu eikä todennettu. Voidaan tarkistaa esimerkiksi Finderistä tai kysyä palaverissa.</td></tr>
+            <tr><th>Liikevaihto ja henkilöstö</th><td>Ei haettu eikä todennettu. Voidaan tarkistaa esimerkiksi Finderistä tai palaverissa.</td></tr>
           </tbody>
         </table>
       </section>
@@ -453,11 +745,11 @@
             <tbody>
               <tr><td>Shopify Plus</td><td>Kaupan alusta (Plus-taso)</td><td>Varma</td><td>pandectesRulesSettings.store.plan = ’plus’ evästebannerin asetuksissa kaikilla tarkastetuilla sivuilla</td></tr>
               <tr><td>EasySearch 2.39.2</td><td>Osahaku (merkki/malli) ja garage (’oma auto’)</td><td>Varma</td><td>cdn.shopify.com/extensions/…/2.39.2/assets/easysearch.min.js; app-block shopify-block-AOFQ0OGtabVU0aUNlQ…, sijoitus #completos-part-search; CSS-luokat easysearch-garage-*</td></tr>
-              <tr><td>Pandectes GDPR</td><td>Evästebanneri ja suostumushallinta</td><td>Varma</td><td>shopify://apps/pandectes-gdpr/blocks/banner/…; pandectes-core-latest.js; www.pandectes.io. Banneri on päällä, mutta automaattinen skriptien esto (blocker.enabled) on pois päältä</td></tr>
+              <tr id="evasteet"><td>Pandectes GDPR</td><td>Evästebanneri ja suostumushallinta</td><td>Varma</td><td>shopify://apps/pandectes-gdpr/blocks/banner/…; pandectes-core-latest.js; www.pandectes.io. Banneri on päällä, mutta automaattinen skriptien esto (blocker.enabled) on pois päältä</td></tr>
               <tr><td>Klaviyo Email Marketing &amp; SMS</td><td>Sähköposti, SMS ja onsite-seuranta</td><td>Varma</td><td>shopify://apps/klaviyo-email-marketing-sms/blocks/klaviyo-onsite-embed/…; static.klaviyo.com/onsite/js/S4hp7k/klaviyo.js; web-pixel accountID S4hp7k</td></tr>
               <tr><td>Google ja YouTube (GA4 + GTM)</td><td>Analytiikka ja tagien hallinta</td><td>Varma</td><td>Shopifyn web-pixel: google_tag_ids G-6PGJTSNYDJ ja GTM-MFFX4LJR; samassa pikselissä Merchant Center -tunnus MC-8VKMXDM3CG (view_item, purchase, page_view)</td></tr>
               <tr><td>Meta Pixel</td><td>Mainonnan ja konversioiden seuranta</td><td>Varma (pikseli löytyy; kampanjoita ei tarkistettu)</td><td>web-pixel configuration pixel_id 245390743518988, pixel_type facebook_pixel</td></tr>
-              <tr><td>Judge.me</td><td>Tuotearvostelut (pikseli asennettu)</td><td>Varma pikseli; widget puuttuu</td><td>webPixelName Judge.me (apiClientId 683015). Tuotesivulla ei ole Judge.me-widgettiä, jdgm-luokkia eikä aggregateRating-tietoa schemassa</td></tr>
+              <tr id="arvostelut"><td>Judge.me</td><td>Tuotearvostelut (pikseli asennettu)</td><td>Varma pikseli; widget puuttuu</td><td>webPixelName Judge.me (apiClientId 683015). Tuotesivulla ei ole Judge.me-widgettiä, jdgm-luokkia eikä aggregateRating-tietoa schemassa</td></tr>
               <tr><td>Klarna</td><td>Osamaksu/lasku ja tuotesivun OSM-viestintä</td><td>Varma</td><td>js.klarna.com/web-sdk/v1/klarna.js (production, live client); tuotesivulla &lt;klarna-placement data-key="credit-promotion-badge" data-locale="fi-FI"&gt; custom liquid -lohkossa</td></tr>
               <tr><td>Shop Pay / Shop-sovellus</td><td>Lompakot ja korin synkronointi</td><td>Varma (komponentit ladattu)</td><td>shop-js loader.init-shop-cart-sync.fi.esm.js; meta shopify-digital-wallet; Shopify.PaymentButton / accelerated-checkout -bootstrap</td></tr>
               <tr><td>Shopify UCP</td><td>Tekoälyostoagenttien rajapinta</td><td>Varma</td><td>link rel="ucp" href="/.well-known/ucp" version="2026-08-25"</td></tr>
@@ -473,7 +765,7 @@
             </tbody>
           </table>
         </div>
-        <div class="callout">
+        <div class="callout" id="ehdot">
           <p class="lead">Myyntihavainnot lähdekoodista</p>
           <p>1) Kauppa on Shopify Plus, mikä vaikuttaa kassan laajennuksiin ja ylläpitoon. 2) Judge.me-pikseli on asennettu, mutta tuotesivulla ei näy arvosteluwidgettiä eikä schema-arvosteluja – arvostelut joko puuttuvat tai niitä ei ole upotettu. 3) Seurantapikseleitä on monia päällekkäin (GA4+GTM, Meta, Klaviyo, Judge.me, custom ’Enhanced conversions’, Shopifyn omat pikselit); etusivulla on 56 script-tagia, joista 21 ulkoista, mikä tukee hidasta mobiili-LCP:tä (5,1 s). 4) Pandectes-banneri on päällä, mutta automaattinen esto on pois päältä, joten tagit eivät välttämättä odota suostumusta. 5) EasySearchissä on jo garage (’oma auto’); kehitysidean ’Oma autoni’ voi olla osin olemassa. 6) Myyntiehdoissa mainitaan vielä Collector ja Jousto, joista ei ole jälkeä lähdekoodissa – ehdot voivat olla vanhan alustan jäänteitä. 7) Chat-sovellusta (Tidio, Gorgias, Zendesk, Shopify Inbox) ei löytynyt. Ei myöskään TikTok-pikseliä, Hotjaria tai Clarityä. Yotpo, Loox ja Okendo esiintyvät vain Klaviyon valmiissa koodissa tyhjinä metafitkentinä, eivät asennettuina sovelluksina.</p>
         </div>
@@ -515,7 +807,7 @@
           </div>
           <div class="row">
             <h3>Keskeneräiset osat</h3>
-            <p>Tuotteita tuodaan vielä päivittäin (uusimmat 2.12.2026), tyhjiä kokoelmia on 320 ja kokoelmakuvia ei ole juuri lainkaan. Kaikki voivat olla työn alla; kysy tilanne.</p>
+            <p>Tuotteita tuodaan vielä päivittäin (uusimmat 2.12.2026), tyhjiä kokoelmia on 320 ja kokoelmakuvia ei ole juuri lainkaan. Kaikki voivat olla työn alla; tilanne kannattaa varmistaa.</p>
           </div>
         </div>
       </section>
@@ -766,7 +1058,7 @@
               </tbody>
             </table>
           </div>
-          <p>Completoksen Ahrefs-kirjaama maksettu haku keskittyy etusivuun (88 kävijää, sana ’completos’) ja kategoriasivuihin. Maksetuista sivuista useimmilla suurin sana on ’tuning design net oy’, eli Completos on mainostanut kilpailijan brändisanalla; etusivun osoitteessa näkyy Google Adsin gclid-tunniste. Maksettu liikenne oli korkeimmillaan 1 485 (6/2026), minkä jälkeen tippui 11:een (11/2026). Syy (budjetti, kampanjoiden tauko vai alustasiirto) on kysyttävä Jyrkiltä.</p>
+          <p>Completoksen Ahrefs-kirjaama maksettu haku keskittyy etusivuun (88 kävijää, sana ’completos’) ja kategoriasivuihin. Maksetuista sivuista useimmilla suurin sana on ’tuning design net oy’, eli Completos on mainostanut kilpailijan brändisanalla; etusivun osoitteessa näkyy Google Adsin gclid-tunniste. Maksettu liikenne oli korkeimmillaan 1 485 (6/2026), minkä jälkeen tippui 11:een (11/2026). Syy (budjetti, kampanjoiden tauko vai alustasiirto) kannattaa selvittää.</p>
         </section>
 
         <section id="ahrefs-linkit">
@@ -895,19 +1187,19 @@
       </section>
       <section id="tarjoukset">
         <h2><span class="n">09</span> Tarjousehdotukset</h2>
-        <p>Hinnat ovat karkeita arvioita Samulin tuntihinnalla 110 €/h. Ne perustuvat vain julkiseen aineistoon: kauppaan ei ole vielä admin-oikeuksia, eikä integraatioiden kohdejärjestelmiä tunneta. Alv-käsittely sovitaan erikseen. Mediabudjetti ei sisälly hintoihin.</p>
+        <p>Hinnat ovat karkeita arvioita Thinkdigin tuntihinnalla 110 €/h. Ne perustuvat vain julkiseen aineistoon: kauppaan ei ole vielä admin-oikeuksia, eikä integraatioiden kohdejärjestelmiä tunneta. Alv-käsittely sovitaan erikseen. Mediabudjetti ei sisälly hintoihin.</p>
         <div class="table-wrap">
           <table class="data offers">
             <thead>
               <tr><th>#</th><th>Paketti</th><th>Sisältö</th><th>Työmäärä (arvio)</th><th>Hinta (arvio)</th></tr>
             </thead>
             <tbody>
-              <tr><td>1</td><td>Pikakorjaukset</td><td>Yhteystietojen, osoitteen, aukioloaikojen ja yritysnimen yhtenäistäminen; kuvien alt-tekstit; tyhjien kokoelmien piilotus; 404-linkkien korjaus; seurannan tarkistus (GA4, Meta, Ads); suorituskyvyn nopeat voitot (skriptit, kuvat)</td><td>12–20 h</td><td>1 320–2 200 €</td></tr>
-              <tr><td>2</td><td>Kaupan viimeistely</td><td>Teeman ja kassan viimeistely, kokoelmien kuvat ja tekstit, tuotekuvausten täydennys, osahaun testaus ja viimeistely, tuotesivujen schema, navigaatio, blogipohja</td><td>30–50 h</td><td>3 300–5 500 €</td></tr>
+              <tr id="tarjous-1"><td>1</td><td>Pikakorjaukset</td><td>Yhteystietojen, osoitteen, aukioloaikojen ja yritysnimen yhtenäistäminen; kuvien alt-tekstit; tyhjien kokoelmien piilotus; 404-linkkien korjaus; seurannan tarkistus (GA4, Meta, Ads); suorituskyvyn nopeat voitot (skriptit, kuvat)</td><td>12–20 h</td><td>1 320–2 200 €</td></tr>
+              <tr id="tarjous-2"><td>2</td><td>Kaupan viimeistely</td><td>Teeman ja kassan viimeistely, kokoelmien kuvat ja tekstit, tuotekuvausten täydennys, osahaun testaus ja viimeistely, tuotesivujen schema, navigaatio, blogipohja</td><td>30–50 h</td><td>3 300–5 500 €</td></tr>
               <tr><td>3</td><td>Integraatiot</td><td>Toiminnanohjaus/varasto, kirjanpito, tukkureiden tuotesyötteet, rahtiratkaisu. Vahvasti riippuvainen järjestelmistä; arvio tarkentuu vasta kartoituksen jälkeen</td><td>40–120 h</td><td>4 400–13 200 €</td></tr>
               <tr><td>4</td><td>Ylläpitopaketti</td><td>Kuukausittaiset päivitykset, korjaukset, pienet kehitystyöt, tuotesyöttöjen valvonta, raportointi</td><td>8–15 h / kk</td><td>880–1 650 € / kk</td></tr>
-              <tr><td>5</td><td>SEO ja GEO</td><td>Aloitus: teknisen SEO:n korjaukset, uudelleenohjausten ja vanhojen linkkien kattavuuden tarkistus, 50–100 tärkeimmän mallikokoelman (BMW E-sarja, Mercedes W-sarja, Volvo ym.) otsikot, kuvaukset, UKK ja sisäiset linkit, kategoriasivut kuppipenkeille ja tuuliohjaimille, Search Console -seuranta, roskalinkkien arviointi, tekoälynäkyvyyden mittaus (Brand Radar tai promptisarja). Jatko kuukausittain</td><td>25–40 h aloitus + 8–12 h / kk</td><td>2 750–4 400 € + 880–1 320 € / kk</td></tr>
-              <tr><td>6</td><td>Facebook- ja Google-mainonta</td><td>Merchant Center ja tuotesyöte, Shopping/Performance Max, Meta-katalogi, remarketing, konversioseuranta, brändikampanja. Ahrefsin mukaan maksettu haku pysähtyi syksyllä, joten kampanjat voi rakentaa uudelleen. Käynnistys ja kuukausihallinta</td><td>20–35 h käynnistys + 10–20 h / kk</td><td>2 200–3 850 € + 1 100–2 200 € / kk</td></tr>
+              <tr id="tarjous-5"><td>5</td><td>SEO ja GEO</td><td>Aloitus: teknisen SEO:n korjaukset, uudelleenohjausten ja vanhojen linkkien kattavuuden tarkistus, 50–100 tärkeimmän mallikokoelman (BMW E-sarja, Mercedes W-sarja, Volvo ym.) otsikot, kuvaukset, UKK ja sisäiset linkit, kategoriasivut kuppipenkeille ja tuuliohjaimille, Search Console -seuranta, roskalinkkien arviointi, tekoälynäkyvyyden mittaus (Brand Radar tai promptisarja). Jatko kuukausittain</td><td>25–40 h aloitus + 8–12 h / kk</td><td>2 750–4 400 € + 880–1 320 € / kk</td></tr>
+              <tr id="tarjous-6"><td>6</td><td>Facebook- ja Google-mainonta</td><td>Merchant Center ja tuotesyöte, Shopping/Performance Max, Meta-katalogi, remarketing, konversioseuranta, brändikampanja. Ahrefsin mukaan maksettu haku pysähtyi syksyllä, joten kampanjat voi rakentaa uudelleen. Käynnistys ja kuukausihallinta</td><td>20–35 h käynnistys + 10–20 h / kk</td><td>2 200–3 850 € + 1 100–2 200 € / kk</td></tr>
               <tr><td>7</td><td>Kehitysideat</td><td>Garage-toiminto (’Oma autoni’; EasySearchissä on jo garage-käyttöliittymä), tilaajaedut Klaviyolla, B2B-hinnoittelu jos kysyntää, asennuskumppaniverkosto, arvostelut (Judge.me-pikseli on, widget puuttuu)</td><td>20–60 h / hanke</td><td>2 200–6 600 € / hanke</td></tr>
             </tbody>
           </table>
@@ -1017,5 +1309,22 @@
       <p>Tätä sivua ei ole tarkoitettu hakukoneisiin (noindex, nofollow).</p>
     </div>
   </footer>
+
+  <a class="back-summary" id="back-summary" href="#yhteenveto">Takaisin yhteenvetoon</a>
+  <script>
+    (function () {
+      var btn = document.getElementById("back-summary");
+      var target = document.getElementById("yhteenveto");
+      if (!btn || !target) return;
+      if ("IntersectionObserver" in window) {
+        var io = new IntersectionObserver(function (entries) {
+          btn.classList.toggle("is-visible", !entries[0].isIntersecting);
+        }, { threshold: 0.12, rootMargin: "-56px 0px 0px 0px" });
+        io.observe(target);
+      } else {
+        btn.classList.add("is-visible");
+      }
+    })();
+  </script>
 </body>
 </html>
