@@ -1,0 +1,982 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Thinkdigin analyysi ja tarjousehdotukset Completos.fi-verkkokaupasta. Valmisteltu palaveria 4.12.2026 varten.">
+  <title>Completos – analyysi ja tarjousehdotukset | Thinkdigi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #101110;
+      --elev: #181918;
+      --elev2: #20211f;
+      --fg: #f1f2eb;
+      --muted: #b4b6ab;
+      --faint: #7a7c73;
+      --line: rgba(241, 242, 235, 0.12);
+      --line2: rgba(241, 242, 235, 0.2);
+      --accent: #d5fa38;
+      --accent-dim: rgba(213, 250, 56, 0.12);
+      --accent-ink: #101110;
+      --warn: #e8c36a;
+      --warn-dim: rgba(232, 195, 106, 0.12);
+      --max: 1080px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: "Source Sans 3", "Source Sans Pro", system-ui, sans-serif;
+      font-size: 1.0625rem;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+    a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+    a:hover { text-decoration-thickness: 2px; }
+    h1, h2, h3, .logo, .metric-value, .step-n, .toc a, .bar-val, .col-val {
+      font-family: Outfit, "Source Sans 3", sans-serif;
+    }
+    .skip { position: absolute; left: -9999px; }
+    .skip:focus {
+      left: 1rem; top: 1rem; z-index: 20;
+      background: var(--accent); color: var(--accent-ink);
+      padding: .5rem .8rem; font-weight: 600;
+    }
+    .topbar {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(16, 17, 16, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .topbar-inner, .wrap {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+    .topbar-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      min-height: 3.5rem; gap: 1rem;
+    }
+    .logo {
+      display: flex; align-items: center; gap: .55rem;
+      font-weight: 600; letter-spacing: .02em; font-size: 1.05rem;
+      color: var(--fg); text-decoration: none;
+    }
+    .logo-mark {
+      width: .7rem; height: .7rem; background: var(--accent);
+      display: inline-block; flex-shrink: 0;
+    }
+    .top-meta { color: var(--muted); font-size: .85rem; }
+    .hero { padding: 3.25rem 0 2.25rem; border-bottom: 1px solid var(--line); }
+    .kicker {
+      display: inline-block;
+      color: var(--accent); font-weight: 600; font-size: .8rem;
+      letter-spacing: .12em; text-transform: uppercase;
+      margin: 0 0 1rem;
+    }
+    h1 {
+      font-size: clamp(2rem, 5vw, 3.4rem);
+      font-weight: 600; letter-spacing: -0.03em;
+      line-height: 1.08; margin: 0 0 1.25rem;
+    }
+    h1 span { display: block; color: var(--muted); font-weight: 500; font-size: .62em; letter-spacing: -0.02em; margin-top: .2rem; }
+    .lede { font-size: 1.15rem; color: var(--muted); max-width: 46rem; margin: 0 0 1.5rem; }
+    .sources { font-size: .85rem; color: var(--faint); max-width: 52rem; }
+    .sources strong { color: var(--muted); font-weight: 600; }
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px; background: var(--line);
+      border: 1px solid var(--line);
+      margin: 2rem 0 1.5rem;
+    }
+    .metric { background: var(--elev); padding: 1.15rem 1.2rem 1.2rem; }
+    .metric-value {
+      font-size: clamp(1.45rem, 2.4vw, 1.85rem);
+      font-weight: 600; letter-spacing: -0.03em;
+      color: var(--accent); line-height: 1.1; margin: 0 0 .35rem;
+    }
+    .metric-label { font-weight: 600; margin: 0; }
+    .metric-detail { color: var(--faint); font-size: .85rem; margin: .2rem 0 0; }
+    .callout {
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--accent);
+      background: var(--accent-dim);
+      padding: 1rem 1.15rem;
+      margin: 1rem 0;
+    }
+    .callout.warn {
+      border-left-color: var(--warn);
+      background: var(--warn-dim);
+    }
+    .callout .lead {
+      font-family: Outfit, sans-serif;
+      font-weight: 600; margin: 0 0 .35rem;
+    }
+    .callout p { margin: 0; }
+    .callout.warn .lead { color: var(--warn); }
+    section { padding: 2.75rem 0; border-bottom: 1px solid var(--line); }
+    section > section { padding: 1.75rem 0 0; border-bottom: 0; }
+    h2 {
+      font-size: clamp(1.45rem, 2.5vw, 1.85rem);
+      font-weight: 600; letter-spacing: -0.02em;
+      margin: 0 0 1.15rem;
+      display: flex; align-items: baseline; gap: .75rem;
+    }
+    h2 .n {
+      color: var(--accent); font-size: .7em; font-weight: 500;
+      letter-spacing: 0; font-variant-numeric: tabular-nums;
+    }
+    h3 {
+      font-size: 1.15rem; font-weight: 600;
+      letter-spacing: -0.01em; margin: 0 0 .85rem;
+    }
+    p { margin: 0 0 1rem; }
+    p:last-child { margin-bottom: 0; }
+    .toc {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: .35rem 1.5rem;
+      list-style: none; padding: 0; margin: 0;
+    }
+    .toc a {
+      display: flex; align-items: baseline; gap: .65rem;
+      color: var(--fg); text-decoration: none;
+      padding: .45rem 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .toc a:hover { color: var(--accent); }
+    .toc .n { color: var(--accent); font-size: .8rem; font-weight: 600; min-width: 1.4rem; }
+    .props { width: 100%; border-collapse: collapse; }
+    .props th, .props td {
+      text-align: left; vertical-align: top;
+      padding: .85rem 1rem .85rem 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .props th {
+      color: var(--muted); font-weight: 600; width: 32%;
+      padding-right: 1.25rem;
+    }
+    .table-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      margin: 1rem 0 1.15rem;
+      border: 1px solid var(--line);
+    }
+    table.data {
+      width: 100%; border-collapse: collapse;
+      font-size: .95rem; min-width: 36rem;
+    }
+    table.data th, table.data td {
+      text-align: left; vertical-align: top;
+      padding: .7rem .85rem;
+      border-bottom: 1px solid var(--line);
+    }
+    table.data th {
+      background: var(--elev2);
+      font-family: Outfit, sans-serif;
+      font-weight: 500; font-size: .78rem;
+      letter-spacing: .04em; text-transform: uppercase;
+      color: var(--muted); white-space: nowrap;
+    }
+    table.data tr:last-child td { border-bottom: 0; }
+    table.data tbody tr:hover td { background: rgba(213, 250, 56, 0.04); }
+    table.data td { font-variant-numeric: tabular-nums; }
+    table.data.offers { min-width: 52rem; }
+    table.data.offers td:nth-child(1) { color: var(--accent); font-weight: 600; font-family: Outfit, sans-serif; }
+    table.data.kw { min-width: 48rem; }
+    .note { color: var(--muted); font-size: .95rem; }
+    .rows { display: grid; gap: 1px; background: var(--line); border: 1px solid var(--line); margin: 1.15rem 0; }
+    .row { background: var(--elev); padding: 1rem 1.15rem; }
+    .row h3 { margin: 0 0 .3rem; font-size: 1rem; }
+    .row p { margin: 0; color: var(--muted); }
+    .bars { display: grid; gap: .7rem; margin: 1.15rem 0 1.5rem; }
+    .bar-row { display: grid; grid-template-columns: 10.5rem 1fr 5rem; align-items: center; gap: .75rem; }
+    .bar-lab { font-size: .92rem; }
+    .bar-track { height: .7rem; background: var(--elev2); }
+    .bar-fill { height: 100%; background: rgba(241, 242, 235, 0.28); }
+    .bar-row.em .bar-fill { background: var(--accent); }
+    .bar-row.em .bar-lab { font-weight: 600; }
+    .bar-val { text-align: right; font-variant-numeric: tabular-nums; font-size: .92rem; }
+    .cols {
+      display: grid; grid-template-columns: repeat(6, 1fr);
+      gap: .6rem; align-items: end;
+      margin: 1.15rem 0 1.5rem;
+    }
+    .col { display: flex; flex-direction: column; align-items: center; gap: .4rem; height: 12rem; justify-content: flex-end; }
+    .col-val { font-size: .8rem; font-variant-numeric: tabular-nums; color: var(--muted); }
+    .col-bar { width: 100%; max-width: 3.2rem; background: rgba(241, 242, 235, 0.28); }
+    .col.em .col-bar { background: var(--accent); }
+    .col.em .col-val { color: var(--accent); font-weight: 600; }
+    .col-lab { font-size: .78rem; color: var(--muted); }
+    .chart {
+      background: var(--elev);
+      border: 1px solid var(--line);
+      padding: 1rem 1rem .5rem;
+      margin: 1.15rem 0;
+    }
+    .chart svg { width: 100%; height: auto; display: block; }
+    .chart-cap { color: var(--faint); font-size: .85rem; margin: .4rem 0 0; }
+    ol.q { margin: 0; padding: 0; list-style: none; counter-reset: q; }
+    ol.q li {
+      counter-increment: q;
+      display: grid; grid-template-columns: 2rem 1fr;
+      gap: .75rem; padding: .85rem 0;
+      border-bottom: 1px solid var(--line);
+    }
+    ol.q li:last-child { border-bottom: 0; }
+    ol.q li::before {
+      content: counter(q);
+      font-family: Outfit, sans-serif;
+      color: var(--accent); font-weight: 600;
+    }
+    .steps { margin: 0; padding: 0; list-style: none; }
+    .steps li {
+      display: grid; grid-template-columns: 2.4rem 1fr;
+      gap: 1rem; padding: 0 0 1.4rem;
+      position: relative;
+    }
+    .steps li:last-child { padding-bottom: 0; }
+    .steps li:not(:last-child)::after {
+      content: "";
+      position: absolute; left: .85rem; top: 2.1rem; bottom: 0;
+      width: 1px; background: var(--line2);
+    }
+    .step-n {
+      width: 1.7rem; height: 1.7rem;
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      display: flex; align-items: center; justify-content: center;
+      font-size: .8rem; font-weight: 600;
+    }
+    .steps h3 { margin: .15rem 0 .2rem; }
+    .steps p { color: var(--muted); margin: 0; }
+    .pc {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 1px; background: var(--line);
+      border: 1px solid var(--line);
+      margin: 1.15rem 0;
+    }
+    .pc-col { background: var(--elev); padding: 1.15rem 1.2rem; }
+    .pc-col h3 { font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+    .pc-col ul { margin: 0; padding: 0 0 0 1.1rem; }
+    .pc-col li { margin: 0 0 .45rem; }
+    .status {
+      display: inline-block;
+      border: 1px solid var(--line);
+      background: var(--elev);
+      padding: .7rem 1rem;
+      color: var(--muted); font-size: .95rem;
+    }
+    footer {
+      padding: 2.5rem 0 3.5rem;
+      color: var(--faint); font-size: .9rem;
+    }
+    footer .logo { margin-bottom: .75rem; }
+    footer p { margin: 0 0 .4rem; }
+    @media (max-width: 800px) {
+      .metrics { grid-template-columns: repeat(2, 1fr); }
+      .toc, .pc, .cols { grid-template-columns: 1fr 1fr; }
+      .bar-row { grid-template-columns: 1fr; gap: .25rem; }
+      .bar-val { text-align: left; }
+      .props th, .props td { display: block; width: auto; padding-right: 0; }
+      .props th { padding-bottom: 0; border-bottom: 0; }
+      h1 { font-size: 2rem; }
+      .top-meta { display: none; }
+    }
+    @media (max-width: 520px) {
+      .metrics { grid-template-columns: 1fr; }
+      .toc, .pc { grid-template-columns: 1fr; }
+      .cols { grid-template-columns: repeat(3, 1fr); }
+      .col { height: 9.5rem; }
+      .hero { padding-top: 2rem; }
+    }
+    @media print {
+      body { background: #fff; color: #111; font-size: 11pt; }
+      .topbar { position: static; background: #fff; border-color: #ddd; }
+      .logo, h1, h2, h3, .metric-label, .toc a { color: #111; }
+      .metric-value, h2 .n, .toc .n, .kicker, a, ol.q li::before, .step-n, .bar-row.em .bar-lab, .col.em .col-val { color: #3a4d00; }
+      .lede, .note, .metric-detail, .sources, footer, .row p, .steps p, .top-meta { color: #444; }
+      .metric, .row, .pc-col, .chart, .callout, .status, .col-bar, .bar-track { background: #f7f7f2; }
+      .metrics, .rows, .pc, .table-wrap, .chart, .callout, .status { border-color: #ccc; }
+      .table-wrap { overflow: visible; }
+      table.data { min-width: 0 !important; }
+      .bar-fill, .col.em .col-bar, .logo-mark { background: #b6d42a; }
+      section, .hero, .topbar { border-color: #ddd; }
+      .callout { background: #f4f8e0; border-left-color: #8aa80a; }
+      .callout.warn { background: #f8f1de; border-left-color: #a07a20; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#sisalto">Siirry sisältöön</a>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <span class="logo"><span class="logo-mark" aria-hidden="true"></span>Thinkdigi</span>
+      <span class="top-meta">Palaveriaineisto · 4.12.2026</span>
+    </div>
+  </header>
+  <main id="sisalto">
+    <div class="hero">
+      <div class="wrap">
+        <p class="kicker">Analyysi ja tarjousehdotukset</p>
+        <h1>Completos<span>analyysi ja tarjousehdotukset</span></h1>
+        <p class="lede">Completos.fi on Shopify-kauppa, jonka tekniikka on pääosin kunnossa, mutta nopeus, tietojen ristiriidat ja haun/tuotedatan viimeistely jättävät selvää parannettavaa. Tiedot on kerätty 3.12.2026 julkisista lähteistä. Arviot on merkitty arvioiksi.</p>
+        <p class="sources"><strong>Lähteet.</strong> www.completos.fi (sivusto, sitemap, products.json, collections.json, policies, 3.12.2026); PRH/YTJ avoin data, Y-tunnus 0968505-0; Ahrefs (user-Ahrefs), Suomi, 1.12.2026; Lighthouse 13 (mobiili, simuloitu hidastus), ajettu Grok Botin koneella 3.12.2026; Google Places (arvio 3,4 / 238), web-haku 3.12.2026; Ahrefs Site Explorer -haut (maa FI, päivämäärä 2026-12-01 ellei toisin mainita, haettu 3.12.2026; haut listattu osiossa Ahrefs-analyysi).</p>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <section id="tiivistelma">
+        <h2><span class="n">01</span> Tiivistelmä</h2>
+        <p>Completos (Oy Completos Finland Ltd, Y-tunnus 0968505-0, Turku) on vuonna 1994 perustettu tuning- ja erikoisautotarvikkeiden maahantuoja ja verkkokauppa. Kauppa on rakennettu uudelleen Shopifylle elo–marraskuussa 2026 (kokoelmat julkaistu 24.8.2026, tuotteita lisätty vielä 2.12.2026). Vanhat osoitteet ohjautuvat uusille 301-uudelleenohjauksella, ja ajoneuvokohtaiset kokoelmat (esim. PEUGEOT 406, 117 tuotetta) ovat säilyneet.</p>
+        <div class="metrics">
+          <div class="metric">
+            <div class="metric-value">50 / 100</div>
+            <p class="metric-label">Mobiilin suorituskykypiste</p>
+            <p class="metric-detail">Lighthouse, yksi ajo, lab-data</p>
+          </div>
+          <div class="metric">
+            <div class="metric-value">5,1 s</div>
+            <p class="metric-label">LCP etusivulla</p>
+            <p class="metric-detail">Hyvä raja on 2,5 s</p>
+          </div>
+          <div class="metric">
+            <div class="metric-value">DR 5</div>
+            <p class="metric-label">Domain Rating</p>
+            <p class="metric-detail">Ahrefs, 666 viittaavaa verkkotunnusta</p>
+          </div>
+          <div class="metric">
+            <div class="metric-value">~2 650</div>
+            <p class="metric-label">Orgaanista kävijää / kk</p>
+            <p class="metric-detail">Ahrefs-arvio, Suomi; 857 tulee hausta ’completos’</p>
+          </div>
+          <div class="metric">
+            <div class="metric-value">3,4 ★</div>
+            <p class="metric-label">Google-arvio</p>
+            <p class="metric-detail">238 arviota (Google Places)</p>
+          </div>
+          <div class="metric">
+            <div class="metric-value">99 420</div>
+            <p class="metric-label">Tuote-URL:ia sitemapissa</p>
+            <p class="metric-detail">Sivu itse sanoo ’n. 60 000 tuotetta’</p>
+          </div>
+        </div>
+        <div class="callout">
+          <p class="lead">Myyntikulmat</p>
+          <p>1) Nopeus ja kassalle vievä polku: etusivu on 697 kt HTML:ää ja 4,1 MB kokonaisuudessaan, mobiili-LCP 5,1 s. 2) Löydettävyys: orgaaninen liikenne on pudonnut Ahrefsin arvion mukaan 6 143:sta 2 650:een kuukaudessa vuodessa (−57 %), kolmannes siitä on brändihakua, ja useimmat kilpailijat saavat 3–18 kertaa enemmän liikennettä. 3) Mallikohtaiset kokoelmat: kilpailijat voittavat auton mallia hakevat (esim. ’bmw e36’ 4 700 hakua/kk) malli-sivuillaan, joita Completoksella on mutta jotka eivät sijoitu. 4) Luottamus ja tiedon ristiriidat: osoite, aukioloajat ja yritysnimi vaihtelevat, ja arvio on 3,4.</p>
+        </div>
+        <div class="callout warn">
+          <p class="lead">Tarkista palaverissa: toimiala</p>
+          <p>Briefissä oletettiin autonosa-/korjaamoalaa ja B2B-hinnoittelua korjaamoille. Julkisten lähteiden mukaan Completos myy tuning- ja stailausosia kuluttajille (”autoilevat ihmiset ympäri Suomea”). B2B-kysyntää korjaamoille ei löytynyt mistään, joten asia on kysyttävä Jyrkiltä.</p>
+        </div>
+      </section>
+
+      <section id="sisallys">
+        <h2><span class="n">—</span> Sisällys</h2>
+        <ol class="toc">
+          <li><a href="#yritys"><span class="n">02</span> Yritys</a></li>
+          <li><a href="#tekninen"><span class="n">03</span> Verkkokaupan tekninen tila</a></li>
+          <li><a href="#tuotedata"><span class="n">04</span> Tuotedata ja rakenne</a></li>
+          <li><a href="#nakyvyys"><span class="n">05</span> Näkyvyys</a></li>
+          <li><a href="#kilpailijat"><span class="n">06</span> Kilpailijat</a></li>
+          <li><a href="#ahrefs"><span class="n">07</span> Ahrefs-analyysi</a></li>
+          <li><a href="#tarjoukset"><span class="n">08</span> Tarjousehdotukset</a></li>
+          <li><a href="#kysymykset"><span class="n">09</span> Kysymykset palaveriin</a></li>
+          <li><a href="#agenda"><span class="n">10</span> Ehdotettu agenda</a></li>
+          <li><a href="#rajaukset"><span class="n">11</span> Mitä ei voitu todentaa</a></li>
+        </ol>
+      </section>
+
+      <section id="yritys">
+        <h2><span class="n">02</span> Yritys</h2>
+        <table class="props">
+          <tbody>
+            <tr><th>Virallinen nimi</th><td>Oy Completos Finland Ltd (PRH/YTJ)</td></tr>
+            <tr><th>Sivuston käyttämät nimet</th><td>Completos Finland Motorsport Ltd, Completos.fi</td></tr>
+            <tr><th>Y-tunnus</th><td>0968505-0; yritys rekisteröity 1995-08-09, y-tunnus 1994-06-03 (YTJ)</td></tr>
+            <tr><th>Yritysmuoto</th><td>Osakeyhtiö, kotipaikka Turku</td></tr>
+            <tr><th>Toimiala YTJ:ssä</th><td>TOL 47632 Polkupyörien ja muiden urheiluvälineiden vähittäiskauppa (ei vastaa todellista toimintaa)</td></tr>
+            <tr><th>Verkkokauppa</th><td>www.completos.fi (Shopify, myshopify-tunnus dyr1ji-rt). Muita domaineja ei löytynyt.</td></tr>
+            <tr><th>Sijainti</th><td>YTJ ja web-haun mukaan Parrantie 2, 20300 Turku. Sivuston yhteystiedot, myyntiehdot ja Google: Kalsiittikuja 6, 20250 Turku.</td></tr>
+            <tr><th>Sähköposti ja puhelin</th><td>myynti@completos.fi, info@completos.fi, 02 439 8633</td></tr>
+            <tr><th>Tuotevalikoima</th><td>Noin 50 brändiä, ’n. 60 000 tuotetta’ (yrityksen oma ilmoitus). Päätuoteryhmät: alustanosat, pakoputkistot, vanteet, korinosat, sisustan osat, hifi, autosähkö ja muut.</td></tr>
+            <tr><th>Liikevaihto ja henkilöstö</th><td>Ei haettu eikä todennettu. Voidaan tarkistaa esimerkiksi Finderistä tai kysyä palaverissa.</td></tr>
+          </tbody>
+        </table>
+      </section>
+      <section id="tekninen">
+        <h2><span class="n">03</span> Verkkokaupan tekninen tila</h2>
+        <div class="table-wrap">
+          <table class="data">
+            <thead>
+              <tr><th>Mittari</th><th>Tulos</th><th>Huomio</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Alusta</td><td>Shopify</td><td>Teema ’Pillar 1210’ (Hyper 1.3.3, theme_store_id 3247), päällä 3.12.2026</td></tr>
+              <tr><td>Suorituskyky (mobiili)</td><td>50 / 100</td><td>FCP 1,1 s, LCP 5,1 s, TBT 950 ms, CLS 0, Speed Index 12,5 s</td></tr>
+              <tr><td>Sivun paino</td><td>4,1 MB</td><td>Käyttämätöntä JavaScriptiä arviolta 573 kt; etusivun HTML 697 kt, 56 script-tagia</td></tr>
+              <tr><td>Saavutettavuus</td><td>88 / 100</td><td>Kontrastit, 14 / 89 kuvaa ilman alt-tekstiä, valintalistoilla ei label-tekstiä</td></tr>
+              <tr><td>Parhaat käytännöt</td><td>77 / 100</td><td>Kolmannen osapuolen evästeet, selaimen Issues-virheitä</td></tr>
+              <tr><td>SEO (tekninen)</td><td>85 / 100</td><td>Lighthouse: linkit eivät ole kaikki indeksoitavia</td></tr>
+              <tr><td>Palvelimen vaste</td><td>TTFB 0,06 s</td><td>Shopifyn CDN on nopea; hitaus tulee teemasta ja skripteistä, ei palvelimesta</td></tr>
+              <tr><td>Tietosuoja ja evästeet</td><td>Käytössä</td><td>Pandectes-evästesovellus; tietosuojaseloste päivitetty 25.11.2026</td></tr>
+              <tr><td>Maksutavat</td><td>Paytrail, Klarna</td><td>Mainitaan myyntiehdoissa; todellista kassaa ei testattu</td></tr>
+              <tr><td>Toimitus ja palautus</td><td>2–4 arkipäivää, 14 pv</td><td>Etusivun lupaus; palautusehdot Shopifyn politiikkasivulla</td></tr>
+              <tr><td>Hakusovellus</td><td>Easysearch (osahaku merkki/malli)</td><td>Osahaku näkyy etusivulla; toimintaa ei testattu</td></tr>
+              <tr><td>Seuranta</td><td>GA4, GTM, Klaviyo</td><td>GA4 G-6PGJTSNYDJ ja GTM-MFFX4LJR löytyvät lähdekoodista; Meta Pixelin ja Google Adsin konversioseurantaa ei voitu todentaa</td></tr>
+              <tr><td>Strukturoitu data</td><td>Organization, WebSite, Product</td><td>Tuotesivulla on brändi ja saatavuus, mutta ei arvosteluja (aggregateRating)</td></tr>
+              <tr><td>Tekoälyagentit</td><td>UCP ja agents.md käytössä</td><td>Shopify avaa kaupan automaattisesti tekoälyostoagenteille; tuotedatan laatu ratkaisee, näkyykö kauppa</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note">Lighthouse on laboratoriomittaus yhdellä ajolla simuloidulla mobiililaitteella. Google PageSpeed API:n päiväkiintiö oli täynnä, joten oikeita käyttäjädataa (CrUX) ei saatu.</p>
+      </section>
+
+      <section id="tuotedata">
+        <h2><span class="n">04</span> Tuotedata ja rakenne</h2>
+        <div class="metrics">
+          <div class="metric">
+            <div class="metric-value">2 128</div>
+            <p class="metric-label">Kokoelmaa</p>
+            <p class="metric-detail">collections.json</p>
+          </div>
+          <div class="metric">
+            <div class="metric-value">320</div>
+            <p class="metric-label">Tyhjää kokoelmaa</p>
+            <p class="metric-detail">15 % kaikista</p>
+          </div>
+          <div class="metric">
+            <div class="metric-value">2 115</div>
+            <p class="metric-label">Kokoelmaa ilman kuvaa</p>
+            <p class="metric-detail">99 %</p>
+          </div>
+          <div class="metric">
+            <div class="metric-value">39 %</div>
+            <p class="metric-label">Tuotteista lyhyt kuvaus</p>
+            <p class="metric-detail">195 / 500 otoksessa, alle 80 merkkiä</p>
+          </div>
+        </div>
+        <p>Tuoteotos oli 500 tuotetta (Shopifyn products.json sivuilta 1 ja 100; rajapinta ei antanut syvempiä sivuja), joten se ei edusta koko valikoimaa. Otoksessa kaikilla tuotteilla oli kuva ja hinta, kaikilla yksi variantti, 13 tuotteelta puuttui tuotetyyppi ja alennushinta (compare_at) oli vain 6 tuotteella.</p>
+        <div class="rows">
+          <div class="row">
+            <h3>Sivut ja navigaatio</h3>
+            <p>Footerissa Tietoa meistä, Klarna FAQ, Toimitusehdot (Shopifyn ehtosivu), Tietosuoja, Palautusehdot, Ota yhteyttä, blogi. Sitemapissa 4 sivua ja 6 blogiartikkelia. Yhteydenottolomake on olemassa.</p>
+          </div>
+          <div class="row">
+            <h3>Migraatio</h3>
+            <p>Testatuista 5 vanhasta Ahrefsin listaamasta osoitteesta kaikki ohjautuivat 301-uudelleenohjauksella uuteen osoitteeseen. Vanhat tuoteluokat ohjautuvat usein yleisemmälle kokoelmalle, joten sijoitusten säilyminen pitää seurata.</p>
+          </div>
+          <div class="row">
+            <h3>Keskeneräiset osat</h3>
+            <p>Tuotteita tuodaan vielä päivittäin (uusimmat 2.12.2026), tyhjiä kokoelmia on 320 ja kokoelmakuvia ei ole juuri lainkaan. Kaikki voivat olla työn alla; kysy tilanne.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="nakyvyys">
+        <h2><span class="n">05</span> Näkyvyys</h2>
+        <div class="metrics">
+          <div class="metric">
+            <div class="metric-value">435</div>
+            <p class="metric-label">Orgaanista avainsanaa</p>
+            <p class="metric-detail">Ahrefs, Suomi</p>
+          </div>
+          <div class="metric">
+            <div class="metric-value">145</div>
+            <p class="metric-label">Top 3 -avainsanaa</p>
+            <p class="metric-detail">Ahrefs</p>
+          </div>
+          <div class="metric">
+            <div class="metric-value">2 663</div>
+            <p class="metric-label">Linkkiä (live)</p>
+            <p class="metric-detail">666 viittaavaa verkkotunnusta</p>
+          </div>
+          <div class="metric">
+            <div class="metric-value">14</div>
+            <p class="metric-label">Maksettua avainsanaa</p>
+            <p class="metric-detail">~111 maksettua kävijää / kk (Ahrefs-arvio)</p>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="data">
+            <thead>
+              <tr><th>Hakusana</th><th>Sijoitus</th><th>Hakumäärä / kk</th><th>Arvioitu liikenne</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>completos (brändi)</td><td>1</td><td>1 400</td><td>857</td></tr>
+              <tr><td>downpipe</td><td>1</td><td>450</td><td>228</td></tr>
+              <tr><td>retro kuppipenkki</td><td>1</td><td>60</td><td>38</td></tr>
+              <tr><td>tuning osat</td><td>5</td><td>150</td><td>25</td></tr>
+              <tr><td>kuppipenkki</td><td>5</td><td>900</td><td>14</td></tr>
+              <tr><td>tuuliohjaimet</td><td>3</td><td>450</td><td>20</td></tr>
+              <tr><td>bbs vanteet</td><td>8</td><td>300</td><td>19</td></tr>
+              <tr><td>madallusjouset</td><td>6</td><td>200</td><td>15</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Havaintoja: noin 32 % arvioidusta orgaanisesta liikenteestä (857 / 2 650) tulee hausta ’completos’. Ahrefs listaa parhaiksi sivuiksi yhä vanhan alustan osoitteet (/fi/tuotteet/…, /fi/yhteensopivat-tuotteet/…), eli sijoitukset voivat vielä siirtyä uusille osoitteille. Isoja volyymeja (kuppipenkki 900, tuuliohjaimet 450) ei ole saatu hyvälle sijoitukselle. DR 5 on matala suhteessa 666 viittaavaan verkkotunnukseen; syytä ei selvitetty.</p>
+        <div class="table-wrap">
+          <table class="data">
+            <thead>
+              <tr><th>Kanava</th><th>Tila</th><th>Lähde / huomio</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Google-yritysprofiili</td><td>Löytyy: Kalsiittikuja 6, 20250 Turku, 3,4 ★ / 238 arviota</td><td>Google Places. Osoite poikkeaa YTJ:n osoitteesta; omistajuutta ja vastauksia arvioihin ei voitu tarkistaa</td></tr>
+              <tr><td>Facebook</td><td>facebook.com/completos-finland-motorsport</td><td>Seuraajia, julkaisutiheyttä ja mainoksia ei voitu todentaa</td></tr>
+              <tr><td>Instagram</td><td>instagram.com/completos.fi</td><td>Seuraajia ja julkaisutiheyttä ei voitu todentaa; sivuston schema-linkki osoittaa sijaintisivulle, ei profiiliin</td></tr>
+              <tr><td>Meta Ad Library</td><td>Ei tarkistettu</td><td>Vaatii selaimen; ehdotus: tarkistetaan yhdessä palaverissa</td></tr>
+              <tr><td>Google Ads Transparency</td><td>Ei tarkistettu</td><td>Vaatii selaimen. Ahrefs näyttää vähäistä maksettua haku-näkyvyyttä (14 avainsanaa)</td></tr>
+              <tr><td>Tekoälynäkyvyys (ChatGPT, Gemini ym.)</td><td>Ei mitattu</td><td>Mittaus vaatii oman promptisarjan; voidaan tehdä tarjouksen osana</td></tr>
+              <tr><td>Sähköposti (Klaviyo)</td><td>Skripti asennettu</td><td>Käyttöä ei voitu todentaa</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="kilpailijat">
+        <h2><span class="n">06</span> Kilpailijat</h2>
+        <p class="note">Orgaaninen liikenne / kk (Ahrefs-arvio, Suomi, 1.12.2026)</p>
+        <div class="bars" role="img" aria-label="Orgaaninen kuukausiliikenne: autodoc.fi 46 640, tuningdesign.net 20 457, tuningkauppa.com 11 532, scstyling.com 7 338, topautoosat.fi 2 800, completos.fi 2 650">
+          <div class="bar-row"><span class="bar-lab">autodoc.fi</span><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div><span class="bar-val">46 640</span></div>
+          <div class="bar-row"><span class="bar-lab">tuningdesign.net</span><div class="bar-track"><div class="bar-fill" style="width:43.9%"></div></div><span class="bar-val">20 457</span></div>
+          <div class="bar-row"><span class="bar-lab">tuningkauppa.com</span><div class="bar-track"><div class="bar-fill" style="width:24.7%"></div></div><span class="bar-val">11 532</span></div>
+          <div class="bar-row"><span class="bar-lab">scstyling.com</span><div class="bar-track"><div class="bar-fill" style="width:15.7%"></div></div><span class="bar-val">7 338</span></div>
+          <div class="bar-row"><span class="bar-lab">topautoosat.fi</span><div class="bar-track"><div class="bar-fill" style="width:6.0%"></div></div><span class="bar-val">2 800</span></div>
+          <div class="bar-row em"><span class="bar-lab">completos.fi</span><div class="bar-track"><div class="bar-fill" style="width:5.7%"></div></div><span class="bar-val">2 650</span></div>
+        </div>
+        <div class="table-wrap">
+          <table class="data">
+            <thead>
+              <tr><th>Verkkokauppa</th><th>DR</th><th>Orgaaniset sanat</th><th>Top 3 -sanat</th><th>Maksettu liikenne</th><th>Huomio</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>completos.fi</td><td>5</td><td>435</td><td>145</td><td>111</td><td>Shopify, 99 420 tuote-URL:ia</td></tr>
+              <tr><td>autodoc.fi</td><td>46</td><td>7 484</td><td>3 784</td><td>57 098</td><td>Eurooppalainen jättikauppa, iso mainosbudjetti</td></tr>
+              <tr><td>tuningdesign.net</td><td>8</td><td>1 444</td><td>905</td><td>10 610</td><td>Samat avainsanat, vahva Ads-näkyvyys; 645 viittaavaa verkkotunnusta</td></tr>
+              <tr><td>tuningkauppa.com</td><td>9</td><td>901</td><td>544</td><td>2 267</td><td>WooCommerce</td></tr>
+              <tr><td>scstyling.com</td><td>41</td><td>1 077</td><td>429</td><td>287</td><td>Sivusto latautui 1,5 s, 355 kt HTML</td></tr>
+              <tr><td>topautoosat.fi</td><td>50</td><td>935</td><td>234</td><td>356</td><td>Botinesto esti sivuston oman tarkistuksen; luvut Ahrefsista</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Ahrefsin luvut ovat arvioita Suomen Google-haulle 1.12.2026. Päällekkäisiä avainsanoja Completoksen kanssa: autodoc 179, tuningdesign 173, scstyling 139, tuningkauppa 129. Tuningdesign on lähin vertailukohta: DR on lähes sama, mutta orgaanista liikennettä on 7,7-kertaisesti ja maksettua liikennettä on arviolta yli 90 kertaa enemmän. Se kertoo, että kasvuvaraa on, vaikka linkkiprofiili ei ole ratkaiseva.</p>
+      </section>
+      <section id="ahrefs">
+        <h2><span class="n">07</span> Ahrefs-analyysi</h2>
+        <div class="callout">
+          <p class="lead">Johtopäätökset</p>
+          <p>1) Liikenne on laskenut vuoden ajan, ja lasku alkoi ennen elokuun Shopify-siirtoa: 6 143 (12/2025) → 4 157 (6/2026) → 2 887 (9/2026) → 2 650 (12/2026). Sivuston uudistus ei siis ole ainoa syy, mutta uudet mallikokoelmat eivät ole vielä saaneet vanhojen sivujen sijoituksia takaisin. 2) Kilpailijat (tuningdesign.net, scstyling.com) voittavat auton mallia hakevat ’bmw e36’ -tyyppiset haut erillisillä malli-kokoelmilla; sama sisältöpohja on Completoksella (esim. PEUGEOT 406, 117 tuotetta), mutta sivujen otsikot ja kuvaukset ovat tyhjiä perusotsikoita. 3) Brändihaku ’completos’ (857 kävijää) on 32 % koko orgaanisesta liikenteestä, eli muuta liikennettä on vähän. 4) Maksettu haku oli aktiivinen maalis–syyskuussa (1 113–1 485 kävijää/kk) ja pysähtyi lokakuussa–marraskuussa (11 kävijää 11/2026), ja Ahrefs näyttää, että Completos on ostanut kilpailijan brändisanaa ’tuning design net oy’. 5) Linkkiprofiili on kasvanut (233 → 666 viittaavaa domainia, huhtikuu → joulukuu 2026), mutta mukana on selvästi SEO-linkkipalvelujen roskalinkkejä; DR on silti vain 5.</p>
+        </div>
+        <p>Koko osiossa maa on Suomi (FI) ja päivämäärä 1.12.2026, ellei toisin mainita. Kaikki liikenneluvut ovat Ahrefsin arvioita Googlen haulle, ei Completoksen omaa analytiikkaa.</p>
+
+        <section id="ahrefs-dr">
+          <h3>Domain Rating ja URL Rating</h3>
+          <div class="table-wrap">
+            <table class="data">
+              <thead>
+                <tr><th>Verkkokauppa</th><th>DR</th><th>UR (etusivu)</th><th>Viittaavat domainit (live)</th><th>Linkit (live)</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>completos.fi</td><td>5</td><td>6</td><td>666</td><td>2 663</td></tr>
+                <tr><td>autodoc.fi</td><td>46</td><td>24</td><td>2 799</td><td>177 573</td></tr>
+                <tr><td>topautoosat.fi</td><td>50</td><td>14</td><td>758</td><td>48 350</td></tr>
+                <tr><td>scstyling.com</td><td>41</td><td>24</td><td>1 703</td><td>19 771</td></tr>
+                <tr><td>tuningdesign.net</td><td>8</td><td>11</td><td>645</td><td>6 958</td></tr>
+                <tr><td>tuningkauppa.com</td><td>9</td><td>4,7</td><td>1 353</td><td>8 769</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Completoksen DR oli 5–6 koko vuoden (12/2025 5, 1–9/2026 6, 10–11/2026 5) ja etusivun UR laski 7:stä 6:een toukokuussa 2026. Tuningdesign.net saa DR 8:lla yli seitsemänkertaisen liikenteen, joten sijoitukset eivät johdu pelkästä linkkivoimasta vaan siitä, että sillä on kategoria- ja mallisivut.</p>
+        </section>
+
+        <section id="ahrefs-liikenne">
+          <h3>Liikenteen kehitys</h3>
+          <div class="cols" role="img" aria-label="Orgaaninen liikenne: 12/2025 6 143, 3/2026 5 350, 6/2026 4 157, 9/2026 2 887, 11/2026 3 088, 12/2026 2 650">
+            <div class="col"><span class="col-val">6 143</span><div class="col-bar" style="height:100%"></div><span class="col-lab">12/2025</span></div>
+            <div class="col"><span class="col-val">5 350</span><div class="col-bar" style="height:87.1%"></div><span class="col-lab">3/2026</span></div>
+            <div class="col"><span class="col-val">4 157</span><div class="col-bar" style="height:67.7%"></div><span class="col-lab">6/2026</span></div>
+            <div class="col"><span class="col-val">2 887</span><div class="col-bar" style="height:47.0%"></div><span class="col-lab">9/2026</span></div>
+            <div class="col"><span class="col-val">3 088</span><div class="col-bar" style="height:50.3%"></div><span class="col-lab">11/2026</span></div>
+            <div class="col em"><span class="col-val">2 650</span><div class="col-bar" style="height:43.1%"></div><span class="col-lab">12/2026</span></div>
+          </div>
+          <div class="table-wrap">
+            <table class="data">
+              <thead>
+                <tr><th>Päivämäärä</th><th>Orgaaninen liikenne</th><th>Orgaaniset sanat</th><th>Top 3 -sanat</th><th>Maksettu liikenne</th><th>Maksetut sanat</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>1.12.2025</td><td>6 143</td><td>940</td><td>209</td><td>176</td><td>9</td></tr>
+                <tr><td>1.3.2026</td><td>5 350</td><td>1 029</td><td>192</td><td>1 113</td><td>11</td></tr>
+                <tr><td>1.6.2026</td><td>4 157</td><td>690</td><td>149</td><td>1 485</td><td>9</td></tr>
+                <tr><td>1.9.2026</td><td>2 887</td><td>562</td><td>116</td><td>1 293</td><td>4</td></tr>
+                <tr><td>1.11.2026</td><td>3 088</td><td>461</td><td>134</td><td>11</td><td>6</td></tr>
+                <tr><td>1.12.2026</td><td>2 650</td><td>435</td><td>145</td><td>111</td><td>14</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Kuukausisarjan työkalu (metrics-history) ei ollut käytettävissä tällä Ahrefs-tilauksella (Insufficient permissions), joten kehitys on koottu kuuden päivämäärän yksittäishauista. Vertailuksi tuningdesign.net: 28 166 (12/2025) → 18 140 (6/2026) → 20 457 (12/2026), eli sekin laski mutta on toipunut.</p>
+        </section>
+
+        <section id="ahrefs-top">
+          <h3>Top-avainsanat (liikenteen mukaan)</h3>
+          <div class="table-wrap">
+            <table class="data kw">
+              <thead>
+                <tr><th>Avainsana</th><th>Haku/kk (FI)</th><th>Sijoitus</th><th>Liikenne</th><th>URL (Ahrefsin tallentama)</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>completos</td><td>1 400</td><td>1</td><td>857</td><td>/</td></tr>
+                <tr><td>downpipe</td><td>450</td><td>1</td><td>228</td><td>/fi/tuotteet/pakoputkistot/downpipe</td></tr>
+                <tr><td>retro kuppipenkki</td><td>60</td><td>1</td><td>38</td><td>/fi/tuotteet/sisustan-osat/istuimet/retro-istuimet</td></tr>
+                <tr><td>tuning osat</td><td>150</td><td>5</td><td>25</td><td>/fi</td></tr>
+                <tr><td>sparco r100</td><td>100</td><td>3</td><td>22</td><td>/fi/tuote/sisustan-osat/istuimet/sparco-istuimet/R100N/…</td></tr>
+                <tr><td>h&amp;r madallusjouset</td><td>90</td><td>2</td><td>21</td><td>/fi/tuotteet/alustanosat/madallusjouset/h-r</td></tr>
+                <tr><td>penta vanteet</td><td>60</td><td>2</td><td>21</td><td>/fi/tuotteet/vanteet-ja-vannetarvikkeet/maxlite-vanteet</td></tr>
+                <tr><td>opel astra g tuning</td><td>80</td><td>1</td><td>21</td><td>/fi/yhteensopivat-tuotteet/opel/astra-g/korinosat</td></tr>
+                <tr><td>tuuliohjaimet</td><td>450</td><td>3</td><td>20</td><td>/blogs/blogi/mita-ovat-tuuliohjaimet-ja-miksi-tarvitsisin-sellaiset</td></tr>
+                <tr><td>peugeot 406 tuning</td><td>70</td><td>1</td><td>19</td><td>/fi/yhteensopivat-tuotteet/peugeot/406</td></tr>
+                <tr><td>bbs vanteet</td><td>300</td><td>8</td><td>19</td><td>/fi/tuotteet/vanteet-ja-vannetarvikkeet/bbs-vanteet</td></tr>
+                <tr><td>toyota avensis t22 tuning</td><td>100</td><td>3</td><td>18</td><td>/fi/yhteensopivat-tuotteet/toyota/avensis-1997-2003</td></tr>
+                <tr><td>maskiverkko</td><td>150</td><td>4</td><td>17</td><td>/fi/tuotteet/korinosat/maskiverkot</td></tr>
+                <tr><td>peugeot 206 tuning</td><td>90</td><td>1</td><td>17</td><td>/fi/yhteensopivat-tuotteet/peugeot/206</td></tr>
+                <tr><td>down pipe</td><td>50</td><td>1</td><td>17</td><td>/fi/tuotteet/pakoputkistot/downpipe</td></tr>
+                <tr><td>w202 alustasarja</td><td>80</td><td>4</td><td>16</td><td>/fi/yhteensopivat-tuotteet/mercedes-benz/c-w202-s202-1994-2000/…</td></tr>
+                <tr><td>w211 amg korisarja</td><td>20</td><td>1</td><td>15</td><td>/fi/yhteensopivat-tuotteet/mercedes-benz/e-w211-s211-2002-2009/…</td></tr>
+                <tr><td>taka spoileri</td><td>40</td><td>1</td><td>15</td><td>/fi/tuotteet/korinosat/takaspoilerit/takaspoilerit</td></tr>
+                <tr><td>takaspoileri</td><td>200</td><td>2</td><td>15</td><td>/fi/tuotteet/korinosat/takaspoilerit/takaspoilerit</td></tr>
+                <tr><td>madallusjouset</td><td>200</td><td>6</td><td>15</td><td>/collections/alustanosat-madallusjouset</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Lähes kaikki top-sivut ovat vanhan alustan osoitteita (/fi/…). Ne ohjautuvat uusille (testatut 5), mutta Ahrefs ei ole vielä päivittänyt sijoituksia uusille osoitteille. Sijoitusten säilyminen kannattaa vahvistaa Search Consolesta.</p>
+        </section>
+
+        <section id="ahrefs-jakauma">
+          <h3>Sijoitusjakauma ja brändi vs. ei-brändi</h3>
+          <div class="table-wrap">
+            <table class="data">
+              <thead>
+                <tr><th>Sijoitus</th><th>Sanoja (100 suurimman hakumäärän sanan otos)</th><th>Liikenne otoksessa</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>1–3</td><td>30</td><td>1 354</td></tr>
+                <tr><td>4–10</td><td>67</td><td>358</td></tr>
+                <tr><td>11–20</td><td>2</td><td>4</td></tr>
+                <tr><td>21–50</td><td>1</td><td>0</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Ahrefsin rajapinta antoi enintään 100 riviä kerrallaan, joten täyttä 435 sanan jakaumaa ei saatu: otos on 100 suurimman hakumäärän sanaa. Koko verkkotunnuksesta tiedetään vain, että 145 / 435 sanaa on top 3:ssa. Otoksessa ei ole sijoituksia 11–20 ja alle, koska Ahrefs listaa vain top 100 -sijoitukset ja otos painottuu isoihin volyymeihin.</p>
+          <div class="table-wrap">
+            <table class="data">
+              <thead>
+                <tr><th>Ryhmä</th><th>Liikenne / kk</th><th>Osuus</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Hakusana ’completos’ (brändi)</td><td>857</td><td>32 %</td></tr>
+                <tr><td>Kaikki muut hakusanat</td><td>1 793</td><td>68 %</td></tr>
+                <tr><td>Yhteensä (Ahrefs)</td><td>2 650</td><td>100 %</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Ahrefsin oma ’branded’-merkintä tulkitsee myös automerkit ja mallinimet (esim. ’talbot’, ’w201’) brändiksi, joten käytin brändinä vain sanaa ’completos’.</p>
+        </section>
+        <section id="ahrefs-lahelta">
+          <h3>Lähellä läpimurtoa: iso haku, heikko liikenne</h3>
+          <div class="table-wrap">
+            <table class="data">
+              <thead>
+                <tr><th>Avainsana</th><th>Haku/kk</th><th>Sijoitus</th><th>Liikenne</th><th>Huomio</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>talbot</td><td>1 800</td><td>10</td><td>0</td><td>Automerkkikokoelma</td></tr>
+                <tr><td>tuning kauppa</td><td>1 000</td><td>6</td><td>0</td><td>Etusivu</td></tr>
+                <tr><td>kuppipenkki</td><td>900</td><td>5</td><td>14</td><td>Blogiartikkeli sijalla; kategoriasivu puuttuu</td></tr>
+                <tr><td>w201</td><td>800</td><td>26</td><td>0</td><td>Malli-kokoelma, vaatii sisältöä</td></tr>
+                <tr><td>volvo v70 tuning</td><td>700</td><td>10</td><td>12</td><td>Valot-kokoelma; kilpailija on sijalla 1 mallisivullaan</td></tr>
+                <tr><td>haitariputki</td><td>600</td><td>2</td><td>13</td><td>Yksittäinen tuotesivu</td></tr>
+                <tr><td>tuuliohjaimet</td><td>450</td><td>3</td><td>20</td><td>Blogiartikkeli; ei kategoriasivua</td></tr>
+                <tr><td>tuning</td><td>450</td><td>7</td><td>4</td><td>Etusivu</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="ahrefs-maksettu">
+          <h3>Maksettu liikenne ja avainsanat</h3>
+          <div class="table-wrap">
+            <table class="data">
+              <thead>
+                <tr><th>Verkkokauppa</th><th>Maksettu liikenne (arvio)</th><th>Maksetut sanat</th><th>Maksetut sivut</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>completos.fi</td><td>111</td><td>14</td><td>10</td></tr>
+                <tr><td>autodoc.fi</td><td>57 098</td><td>486</td><td>428</td></tr>
+                <tr><td>tuningdesign.net</td><td>10 610</td><td>112</td><td>79</td></tr>
+                <tr><td>tuningkauppa.com</td><td>2 267</td><td>110</td><td>103</td></tr>
+                <tr><td>topautoosat.fi</td><td>356</td><td>49</td><td>48</td></tr>
+                <tr><td>scstyling.com</td><td>287</td><td>8</td><td>11</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Completoksen Ahrefs-kirjaama maksettu haku keskittyy etusivuun (88 kävijää, sana ’completos’) ja kategoriasivuihin. Maksetuista sivuista useimmilla suurin sana on ’tuning design net oy’, eli Completos on mainostanut kilpailijan brändisanalla; etusivun osoitteessa näkyy Google Adsin gclid-tunniste. Maksettu liikenne oli korkeimmillaan 1 485 (6/2026), minkä jälkeen tippui 11:een (11/2026). Syy (budjetti, kampanjoiden tauko vai alustasiirto) on kysyttävä Jyrkiltä.</p>
+        </section>
+
+        <section id="ahrefs-linkit">
+          <h3>Backlinkit ja viittaavat domainit</h3>
+          <div class="chart">
+            <svg viewBox="0 0 840 280" role="img" aria-label="Viittaavat domainit: 356 joulukuussa 2025, pohja 233 huhtikuussa 2026, huippu 798 syyskuussa 2026, 666 joulukuussa 2026">
+              <title>Viittaavat domainit 12/2025–12/2026</title>
+              <g fill="none" stroke="rgba(241,242,235,0.12)" stroke-width="1">
+                <line x1="50" y1="20" x2="800" y2="20"/>
+                <line x1="50" y1="90" x2="800" y2="90"/>
+                <line x1="50" y1="160" x2="800" y2="160"/>
+                <line x1="50" y1="230" x2="800" y2="230"/>
+              </g>
+              <g fill="#7a7c73" font-family="Outfit, sans-serif" font-size="11">
+                <text x="42" y="24" text-anchor="end">900</text>
+                <text x="42" y="94" text-anchor="end">600</text>
+                <text x="42" y="164" text-anchor="end">300</text>
+                <text x="42" y="234" text-anchor="end">0</text>
+                <text x="50" y="252" text-anchor="middle">12/2025</text>
+                <text x="237.5" y="252" text-anchor="middle">3/2026</text>
+                <text x="425" y="252" text-anchor="middle">6/2026</text>
+                <text x="612.5" y="252" text-anchor="middle">9/2026</text>
+                <text x="800" y="252" text-anchor="middle">12/2026</text>
+              </g>
+              <polyline fill="none" stroke="#d5fa38" stroke-width="2.5"
+                points="50,146.9 112.5,153.7 175,161.6 237.5,169.1 300,175.6 362.5,147.6 425,120.6 487.5,84.4 550,81.6 612.5,43.8 675,73.4 737.5,74.6 800,74.6"/>
+              <g fill="#d5fa38">
+                <circle cx="50" cy="146.9" r="3.2"/>
+                <circle cx="237.5" cy="169.1" r="3.2"/>
+                <circle cx="425" cy="120.6" r="3.2"/>
+                <circle cx="612.5" cy="43.8" r="3.2"/>
+                <circle cx="800" cy="74.6" r="3.2"/>
+              </g>
+            </svg>
+            <p class="chart-cap">Viittaavat domainit (live), Completos.fi. Huippu 798 (9/2026), nyt 666.</p>
+          </div>
+          <div class="table-wrap">
+            <table class="data">
+              <thead>
+                <tr><th>Lähde (korkein DR, 1 linkki / domain)</th><th>DR</th><th>Tyyppi</th><th>Huomio</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>youtube.com</td><td>99</td><td>Video</td><td>Linkki etusivulle, näkyi 2.8.2026</td></tr>
+                <tr><td>theseus.fi</td><td>80</td><td>Opinnäyte</td><td>Mainitsee completos.fi:n</td></tr>
+                <tr><td>kauppalehti.fi</td><td>80</td><td>Yritysrekisteri</td><td>Oy Completos Finland Ltd</td></tr>
+                <tr><td>brandfetch.com</td><td>73</td><td>Brändihakemisto</td><td></td></tr>
+                <tr><td>tori.fi</td><td>73</td><td>Ilmoitus</td><td>Linkki tuotesivulle (vanha osoite)</td></tr>
+                <tr><td>vainu.com, ytunnus.fi, verif.com</td><td>61–71</td><td>Yritysrekisterit</td><td>Ei kaupallista arvoa, mutta NAP-tiedot (osoite, nimi) kuntoon</td></tr>
+                <tr><td>suomi24.fi</td><td>66</td><td>Keskustelu</td><td>’Madallus kannatti!!!’ (2018)</td></tr>
+                <tr><td>itewiki.fi</td><td>65</td><td>Artikkeli</td><td>Tapaustutkimus Completoksen vanhasta verkkokaupasta</td></tr>
+                <tr><td>backlinker.shop, buybacklinks.agency, bunero.shop</td><td>62–71</td><td>SEO-linkkipalvelut</td><td>Roskalinkkejä: anchor-teksteissä myydään linkkipaketteja</td></tr>
+                <tr><td>hotfri.com, zlutag.com, yelpad.com ym. (’website-list-902’)</td><td>60–61</td><td>Linkkitehdas</td><td>Vähintään 6 samanlaista sivua, ilmestyi 9/2026</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Kaikkiaan Ahrefs näkee 2 663 live-linkkiä 666 domainista (all time 59 174 / 4 410). Taulukko on 25 korkeimman DR:n lähteen otos, ei koko linkkilista. Merkittävä osa linkeistä osoittaa vanhoihin osoitteisiin (/fi, /images/products/…), joten uudelleenohjausten kattavuus linkkiarvon säilyttämiseksi pitää tarkistaa. Roskalinkkien vaikutusta ei voitu arvioida; disavow-tarve on harkittava vasta Search Consolen tietojen kanssa.</p>
+        </section>
+        <section id="ahrefs-gap">
+          <h3>Keyword gap: kilpailijoiden sanat, joilla Completos ei näy</h3>
+          <div class="table-wrap">
+            <table class="data">
+              <thead>
+                <tr><th>Avainsana</th><th>Haku/kk (FI)</th><th>Kuka sijoittuu (sija)</th><th>Tyyppi</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>bmw e36</td><td>4 700</td><td>tuningdesign.net (3)</td><td>Malli</td></tr>
+                <tr><td>bmw e30</td><td>3 300</td><td>tuningdesign.net (8)</td><td>Malli</td></tr>
+                <tr><td>bmw e46</td><td>2 400</td><td>tuningdesign.net (5)</td><td>Malli</td></tr>
+                <tr><td>w212</td><td>2 200</td><td>scstyling.com (3), tuningkauppa.com (9)</td><td>Malli</td></tr>
+                <tr><td>w211</td><td>1 800</td><td>tuningdesign.net (4)</td><td>Malli</td></tr>
+                <tr><td>volvo v70 mk2</td><td>1 700</td><td>tuningdesign.net (1)</td><td>Malli</td></tr>
+                <tr><td>w204</td><td>1 600</td><td>scstyling.com (5)</td><td>Malli</td></tr>
+                <tr><td>w124</td><td>1 500</td><td>tuningdesign.net (4)</td><td>Malli</td></tr>
+                <tr><td>bmw e90</td><td>1 500</td><td>tuningdesign.net (6)</td><td>Malli</td></tr>
+                <tr><td>bmw e60</td><td>1 500</td><td>tuningdesign.net (5)</td><td>Malli</td></tr>
+                <tr><td>bmw e39</td><td>1 400</td><td>tuningdesign.net (4)</td><td>Malli</td></tr>
+                <tr><td>transporter t5</td><td>1 400</td><td>tuningdesign.net (4), tuningkauppa.com (10)</td><td>Malli</td></tr>
+                <tr><td>äänenvaimennin</td><td>1 400</td><td>scstyling.com (7)</td><td>Tuote</td></tr>
+                <tr><td>kangasmaali</td><td>1 400</td><td>tuningkauppa.com (8)</td><td>Tuote</td></tr>
+                <tr><td>ralliratti</td><td>1 300</td><td>tuningdesign.net (3), tuningkauppa.com (3)</td><td>Tuote</td></tr>
+                <tr><td>lukkopultti</td><td>1 300</td><td>scstyling.com (1)</td><td>Tuote</td></tr>
+                <tr><td>rekisterikilven taustalevy</td><td>1 100</td><td>tuningkauppa.com (4)</td><td>Tuote</td></tr>
+                <tr><td>lisävalo johtosarja</td><td>1 100</td><td>tuningkauppa.com (4)</td><td>Tuote</td></tr>
+                <tr><td>pyöreät lisävalot</td><td>900</td><td>tuningdesign.net (9)</td><td>Tuote</td></tr>
+                <tr><td>teippi</td><td>900</td><td>tuningkauppa.com (2)</td><td>Tuote</td></tr>
+                <tr><td>nissan micra k11</td><td>900</td><td>topautoosat.fi (10)</td><td>Malli</td></tr>
+                <tr><td>kardaani</td><td>800</td><td>topautoosat.fi (7)</td><td>Tuote</td></tr>
+                <tr><td>volvo 740 tuning</td><td>800</td><td>tuningdesign.net (3), tuningkauppa.com (2), scstyling.com (1)</td><td>Malli</td></tr>
+                <tr><td>passat b8</td><td>800</td><td>scstyling.com (1), tuningkauppa.com (3)</td><td>Malli</td></tr>
+                <tr><td>vw golf mk4</td><td>800</td><td>tuningkauppa.com (2)</td><td>Malli</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Ahrefsilla ei ole erillistä keyword gap -työkalua tässä käytössä, joten vertailu on laskettu itse: kunkin neljän kilpailijan (tuningdesign.net, tuningkauppa.com, scstyling.com, topautoosat.fi) 100 suurimman hakumäärän top 10 -sanaa (hakumäärä vähintään 100) verrattuna Completoksen kahteen 100 sanan listaan (suurimmat hakumäärät ja suurimmat liikenteet). Sana on mukana, jos se ei ole Completoksen listoilla; kaikki taulukon sanat ovat sellaisia, joiden hakumäärä on yli Completoksen listan pienimmän (80), joten ne puuttuvat Completokselta top 100 -sijoituksista. Jätin pois sanat, jotka eivät liity tuotteisiin (esim. ’audi logo’, ’ferrari f40’) ja kilpailijoiden brändisanat. Yhteensä ehdokkaita oli 317, ja kyseessä on otos, ei kaikki kilpailijoiden sanat.</p>
+          <p>Tulkinta: kaksi kolmasosaa suurimmista mahdollisuuksista on auton mallihakuja (BMW E-sarja, Mercedes W-sarja, Volvo, Transporter). Ne voitetaan mallikohtaisilla kokoelmasivuilla, joissa on otsikko, johdantoteksti, UKK ja sisäiset linkit. Loput ovat yleisiä tuotesanoja, joille Completoksella on tuotteita (ralliratti, valot, teipit), mutta ei hakusivuja.</p>
+        </section>
+
+        <section id="ahrefs-geo">
+          <h3>Tekoälynäkyvyys (Brand Radar)</h3>
+          <p>Ahrefs Brand Radar ei ole tällä tilauksella käytössä: rajapinta vastasi ’Missing addon: Brand Radar’. Tekoälynäkyvyyttä (ChatGPT, Perplexity, Google AI Overviews) ei siis voitu mitata Ahrefsilla. Vaihtoehtoina ovat Brand Radar -lisäosan käyttöönotto tai käsin tehtävä promptisarja.</p>
+        </section>
+
+        <section id="ahrefs-haut">
+          <h3>Tehdyt Ahrefs-haut</h3>
+          <div class="table-wrap">
+            <table class="data kw">
+              <thead>
+                <tr><th>Raportti (työkalu)</th><th>Kohde</th><th>Parametrit</th><th>Tulos</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>site-explorer-metrics</td><td>completos.fi + 5 kilpailijaa</td><td>mode=subdomains, country=fi, date 2026-12-01 (Completos myös 2025-12-01, 2026-03-01, 2026-06-01, 2026-09-01, 2026-11-01; tuningdesign 2025-12-01 ja 2026-06-01)</td><td>Onnistui</td></tr>
+                <tr><td>site-explorer-domain-rating, domain-rating-history</td><td>6 verkkotunnusta (historia vain Completos)</td><td>date 2026-12-01; historia 2025-12-01…2026-12-01, kuukausittain</td><td>Onnistui</td></tr>
+                <tr><td>site-explorer-url-rating-history</td><td>6 etusivua</td><td>2026-12-01 (Completos 2025-12…2026-12)</td><td>Onnistui</td></tr>
+                <tr><td>site-explorer-organic-keywords</td><td>completos.fi + 4 kilpailijaa</td><td>country=fi, 2026-12-01, enintään 100 riviä; kilpailijoille best_position ≤ 10 ja volume ≥ 100</td><td>Onnistui; 100 rivin raja</td></tr>
+                <tr><td>site-explorer-top-pages</td><td>completos.fi, tuningdesign.net</td><td>country=fi, 2026-12-01, järjestys liikenteen mukaan</td><td>Onnistui</td></tr>
+                <tr><td>site-explorer-organic-competitors</td><td>completos.fi</td><td>country=fi, 2026-12-01, järjestys yhteisten sanojen mukaan</td><td>Onnistui</td></tr>
+                <tr><td>site-explorer-backlinks-stats, refdomains-history, all-backlinks</td><td>6 verkkotunnusta (historia ja linkkilista vain Completos)</td><td>mode=subdomains, 2026-12-01; all-backlinks: 1 linkki / domain, live, DR-järjestys, 25 riviä</td><td>Onnistui</td></tr>
+                <tr><td>site-explorer-paid-pages</td><td>completos.fi</td><td>country=fi, 2026-12-01</td><td>Onnistui</td></tr>
+                <tr><td>site-explorer-metrics-history, keywords-history, pages-history</td><td>completos.fi</td><td>kuukausittain 12/2025–12/2026</td><td>Ei saatu: Insufficient permissions</td></tr>
+                <tr><td>brand-radar-mentions-overview</td><td>completos.fi</td><td>country=fi, chatgpt</td><td>Ei saatu: Missing addon Brand Radar</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Haut tehtiin 3.12.2026 klo 20–22 (Suomen aikaa). Käytössä oli Ahrefs Lite -tilaus; tämän päivityksen haut kuluttivat noin 16 500 API-yksikköä (kuukausikiintiö 200 000, käytetty yhteensä 33 681).</p>
+        </section>
+      </section>
+      <section id="tarjoukset">
+        <h2><span class="n">08</span> Tarjousehdotukset</h2>
+        <p>Hinnat ovat karkeita arvioita Samulin tuntihinnalla 110 €/h. Ne perustuvat vain julkiseen aineistoon: kauppaan ei ole vielä admin-oikeuksia, eikä integraatioiden kohdejärjestelmiä tunneta. Alv-käsittely sovitaan erikseen. Mediabudjetti ei sisälly hintoihin.</p>
+        <div class="table-wrap">
+          <table class="data offers">
+            <thead>
+              <tr><th>#</th><th>Paketti</th><th>Sisältö</th><th>Työmäärä (arvio)</th><th>Hinta (arvio)</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>1</td><td>Pikakorjaukset</td><td>Yhteystietojen, osoitteen, aukioloaikojen ja yritysnimen yhtenäistäminen; kuvien alt-tekstit; tyhjien kokoelmien piilotus; 404-linkkien korjaus; seurannan tarkistus (GA4, Meta, Ads); suorituskyvyn nopeat voitot (skriptit, kuvat)</td><td>12–20 h</td><td>1 320–2 200 €</td></tr>
+              <tr><td>2</td><td>Kaupan viimeistely</td><td>Teeman ja kassan viimeistely, kokoelmien kuvat ja tekstit, tuotekuvausten täydennys, osahaun testaus ja viimeistely, tuotesivujen schema, navigaatio, blogipohja</td><td>30–50 h</td><td>3 300–5 500 €</td></tr>
+              <tr><td>3</td><td>Integraatiot</td><td>Toiminnanohjaus/varasto, kirjanpito, tukkureiden tuotesyötteet, rahtiratkaisu. Vahvasti riippuvainen järjestelmistä; arvio tarkentuu vasta kartoituksen jälkeen</td><td>40–120 h</td><td>4 400–13 200 €</td></tr>
+              <tr><td>4</td><td>Ylläpitopaketti</td><td>Kuukausittaiset päivitykset, korjaukset, pienet kehitystyöt, tuotesyöttöjen valvonta, raportointi</td><td>8–15 h / kk</td><td>880–1 650 € / kk</td></tr>
+              <tr><td>5</td><td>SEO ja GEO</td><td>Aloitus: teknisen SEO:n korjaukset, uudelleenohjausten ja vanhojen linkkien kattavuuden tarkistus, 50–100 tärkeimmän mallikokoelman (BMW E-sarja, Mercedes W-sarja, Volvo ym.) otsikot, kuvaukset, UKK ja sisäiset linkit, kategoriasivut kuppipenkeille ja tuuliohjaimille, Search Console -seuranta, roskalinkkien arviointi, tekoälynäkyvyyden mittaus (Brand Radar tai promptisarja). Jatko kuukausittain</td><td>25–40 h aloitus + 8–12 h / kk</td><td>2 750–4 400 € + 880–1 320 € / kk</td></tr>
+              <tr><td>6</td><td>Facebook- ja Google-mainonta</td><td>Merchant Center ja tuotesyöte, Shopping/Performance Max, Meta-katalogi, remarketing, konversioseuranta, brändikampanja. Ahrefsin mukaan maksettu haku pysähtyi syksyllä, joten kampanjat voi rakentaa uudelleen. Käynnistys ja kuukausihallinta</td><td>20–35 h käynnistys + 10–20 h / kk</td><td>2 200–3 850 € + 1 100–2 200 € / kk</td></tr>
+              <tr><td>7</td><td>Kehitysideat</td><td>Garage-toiminto (’Oma autoni’), tilaajaedut Klaviyolla, B2B-hinnoittelu jos kysyntää, asennuskumppaniverkosto, arvostelut</td><td>20–60 h / hanke</td><td>2 200–6 600 € / hanke</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout">
+          <p class="lead">Ahrefs-analyysin vaikutus tarjoukseen</p>
+          <p>SEO-paketin (5) kärki on mallikokoelmien optimointi, koska kilpailijoiden suurimmat hakumahdollisuudet (esim. ’bmw e36’ 4 700, ’bmw e30’ 3 300, ’bmw e46’ 2 400 hakua/kk) ovat mallihakuja. Pakettiin lisätään seurantamittaus (Search Console ja Ahrefs-vertailu 3 kk välein) ja siirron jälkeinen sijoitusten tarkistus. Hinta-arvio pysyy ennallaan, mutta jos kaikki mallit halutaan kattaa (yli 100), työmäärä kasvaa arviolta 10–20 h (1 100–2 200 €). Tämä on arvio ilman pääsyä Search Consoleen.</p>
+        </div>
+        <p>Ehdotettu järjestys: aloitetaan paketeista 1 ja 2 (nopea näkyvä parannus), jatketaan kartoituksella paketista 3, ja otetaan paketit 4–6 käyttöön kaupan valmistuttua. Mainonnan kannattavuus riippuu tuotesyötteen laadusta, joten datan viimeistely tulee ennen mainoksia.</p>
+      </section>
+
+      <section id="kysymykset">
+        <h2><span class="n">09</span> Kysymykset palaveriin</h2>
+        <ol class="q">
+          <li>Toimiala ja asiakkaat: ovatko asiakkaat kuluttajia vai myös korjaamoita? Onko B2B-hinnoittelulle oikea tarve?</li>
+          <li>Kuka on nykyinen tekijä, ja missä vaiheessa Shopify-kauppa on? Mitä pitää vielä viimeistellä ja mitä on jo luvattu?</li>
+          <li>Omistajuus: onko kauppa, domain, teema ja sovellukset Completoksen nimissä? Saammeko staff-oikeudet ja pääsyn GA4:ään, GTM:ään, Merchant Centeriin, Meta Business Manageriin ja Search Consoleen?</li>
+          <li>Tuotedata: mistä tuotteet tulevat (50 brändiä, EU-tukut)? Päivitetäänkö hinnat ja varasto automaattisesti? Miksi sitemapissa on 99 420 tuotetta, kun sivu mainitsee 60 000?</li>
+          <li>Integraatiot: mikä on toiminnanohjaus- ja kirjanpitojärjestelmä, ja miten tilaukset ja rahti hoidetaan nyt?</li>
+          <li>Osahaku: mikä on Easysearchin tila ja ajoneuvotietojen lähde? Sopivuustiedot ovat kaupan tärkein ominaisuus.</li>
+          <li>Yhteystiedot: mikä on oikea osoite (Parrantie 2 vai Kalsiittikuja 6), aukioloajat ja virallinen yritysnimi?</li>
+          <li>Mainonta: nykyiset kanavat, budjetti, tavoitteet (myynti, ROAS) ja kuka hoitaa niitä nyt? Onko Meta Pixel ja Google Ads -konversioseuranta kunnossa?</li>
+          <li>Google-yritysprofiili ja 3,4 arvosana: onko profiili omistettu ja kuka vastaa arvosteluihin? Miten kauppa kerää arvosteluja?</li>
+          <li>Aikataulu ja budjetti: milloin kauppa halutaan valmiiksi, ja onko kausi (kevät, kesä) tärkeä?</li>
+        </ol>
+      </section>
+
+      <section id="agenda">
+        <h2><span class="n">10</span> Ehdotettu agenda</h2>
+        <ol class="steps">
+          <li>
+            <span class="step-n" aria-hidden="true">1</span>
+            <div>
+              <h3>5 min: esittäytyminen ja tavoitteet</h3>
+              <p>Mitä Completos haluaa 6 ja 12 kuukauden päästä?</p>
+            </div>
+          </li>
+          <li>
+            <span class="step-n" aria-hidden="true">2</span>
+            <div>
+              <h3>15 min: nykytila ja omistajuus</h3>
+              <p>Kysymykset 1–3 ja 6–7: kaupan tila, nykyinen tekijä, oikeudet.</p>
+            </div>
+          </li>
+          <li>
+            <span class="step-n" aria-hidden="true">3</span>
+            <div>
+              <h3>15 min: tuotedata ja integraatiot</h3>
+              <p>Kysymykset 4–5: syötteet, varasto, kirjanpito, rahti.</p>
+            </div>
+          </li>
+          <li>
+            <span class="step-n" aria-hidden="true">4</span>
+            <div>
+              <h3>15 min: näkyvyys ja mainonta</h3>
+              <p>Havainnot tästä analyysistä, kysymykset 8–9.</p>
+            </div>
+          </li>
+          <li>
+            <span class="step-n" aria-hidden="true">5</span>
+            <div>
+              <h3>5 min: seuraavat askeleet</h3>
+              <p>Pääsyt, kartoitus ja tarjous sovitun aikataulun mukaan.</p>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <section id="rajaukset">
+        <h2><span class="n">11</span> Mitä ei voitu todentaa</h2>
+        <div class="pc">
+          <div class="pc-col">
+            <h3>Todennettu</h3>
+            <ul>
+              <li>Shopify, teema, GA4/GTM/Klaviyo/Pandectes/Easysearch lähdekoodista</li>
+              <li>YTJ-tiedot PRH:n avoimesta datasta</li>
+              <li>Ahrefs-luvut (arvioita)</li>
+              <li>Lighthouse-ajo (yksi lab-ajo)</li>
+              <li>Uudelleenohjaukset (5 URL:ia) ja sitemap-laskennat</li>
+            </ul>
+          </div>
+          <div class="pc-col">
+            <h3>Ei todennettu</h3>
+            <ul>
+              <li>Liikevaihto ja henkilöstö</li>
+              <li>Todellinen kassa, maksutavat ja toimituskulut</li>
+              <li>Meta Pixel, Google Ads -konversio, Merchant Center</li>
+              <li>Facebookin ja Instagramin seuraajat, julkaisutahti, mainokset (Meta Ad Library, Google Ads Transparency)</li>
+              <li>Tekoälynäkyvyys (ChatGPT, Gemini, Perplexity)</li>
+              <li>CrUX-kenttädata (PageSpeed-kiintiö täynnä)</li>
+              <li>Koko tuotekannan laatu (vain 500 tuotteen otos)</li>
+              <li>Ahrefs: kuukausittainen liikennehistoria (työkalu estetty, käytössä vain 6 päivämäärää)</li>
+              <li>Ahrefs: Brand Radar / tekoälynäkyvyys (lisäosa puuttuu)</li>
+              <li>Ahrefs: täysi sijoitusjakauma (100 rivin raja) ja koko linkkilista</li>
+              <li>Ahrefs-keyword gap: laskettu otoksesta, ei Ahrefsin omasta työkalusta</li>
+            </ul>
+          </div>
+        </div>
+        <p class="status">Aineisto kerätty 3.12.2026 klo 20–21 (Suomen aikaa). Kenelläkään ei ole otettu yhteyttä.</p>
+      </section>
+    </div>
+  </main>
+  <footer>
+    <div class="wrap">
+      <span class="logo"><span class="logo-mark" aria-hidden="true"></span>Thinkdigi</span>
+      <p>Valmisteltu Completos-palaveria 4.12.2026 varten. Tiedot on kerätty julkisista lähteistä 3.12.2026. Arviot on merkitty arvioiksi.</p>
+      <p>Tätä sivua ei ole tarkoitettu hakukoneisiin (noindex, nofollow).</p>
+    </div>
+  </footer>
+</body>
+</html>
