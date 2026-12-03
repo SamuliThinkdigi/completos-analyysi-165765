@@ -1327,6 +1327,12 @@
       } else {
         btn.classList.add("is-visible");
       }
+      btn.addEventListener("click", function (e) {
+        e.preventDefault();
+        if (history.replaceState) history.replaceState(null, "", "#yhteenveto");
+        else location.hash = "yhteenveto";
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
     })();
   </script>
 </body>
